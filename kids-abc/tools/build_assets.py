@@ -59,7 +59,7 @@ def main(src, out):
             if not os.path.exists(p):
                 continue
             im = Image.open(p).convert("RGB")
-            if style.get(c["cat"]) == "object":
+            if style.get(c["cat"]) == "object" and not c.get("scene"):
                 im = autocrop(im)
             im = im.resize((SIZE, SIZE), Image.LANCZOS)
             b = io.BytesIO()

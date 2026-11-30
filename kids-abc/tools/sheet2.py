@@ -12,7 +12,7 @@ T, cols = 130, 10
 sheet = Image.new("RGB", (cols * T, ((len(cells) + cols - 1) // cols) * (T + 14)), "white"); d = ImageDraw.Draw(sheet)
 for n, (c, k) in enumerate(cells):
     im = Image.open(os.path.join(src, f"{c['id']}_{k}.png")).convert("RGB")
-    if style[c["cat"]] == "object": im = autocrop(im)
+    if style[c["cat"]] == "object" and not c.get("scene"): im = autocrop(im)
     x, y = (n % cols) * T, (n // cols) * (T + 14)
     sheet.paste(im.resize((T, T)), (x, y)); d.text((x + 2, y + T), f"{c['id']}_{k}", fill="black")
 sheet.save(out); print(len(cells))

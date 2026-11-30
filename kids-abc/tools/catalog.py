@@ -266,13 +266,13 @@ sandals | сандалии | сандал | a pair of kids sandals | | /
 shorts | шорты | шорт | blue kids shorts | | /
 coat | пальто | палто | a red kids coat | | /
 #home
-cup | чашка | пиёла | a cup | | /
+cup | чашка | пиёла | a red ceramic mug with a handle | | /
 spoon | ложка | қошуқ | a spoon | | /
 plate | тарелка | табақ | an empty plate | | /
 fork | вилка | чангча | a fork | | /
-bottle | бутылочка | шишача | a baby bottle | | /
-bed | кровать | кат | a bed | snoring | /
-table | стол | миз | a wooden table | | /
+bottle | бутылочка | шишача | a baby bottle with milk | | /
+bed | кровать | кат | !a cozy kids bed with a blue blanket and a pillow in a bedroom | snoring | /
+table | стол | миз | !a wooden kitchen table with four legs in a bright room | | /
 chair | стул | курсӣ | a wooden chair | | /
 sofa | диван | диван | a sofa | | /
 lamp | лампа | чароғ | a table lamp | | /
@@ -280,16 +280,16 @@ door | дверь | дар | a wooden door | door_wood_knock | тук-тук / �
 window | окно | тиреза | a window | wind | /
 clock | часы | соат | a wall clock | clock_tick | тик-так / тик-так
 phone | телефон | телефон | a smartphone | clock_alarm | дзынь / дзинг
-book | книга | китоб | a children's book | | /
-bath | ванна | ванна | a bathtub with bubbles | water_drops | /
+book | книга | китоб | a colorful children's picture book | | /
+bath | ванна | ванна | !a white bathtub full of foam bubbles in a bathroom | water_drops | /
 soap | мыло | собун | a bar of soap with bubbles | | /
-toothbrush | зубная щётка | чӯткаи дандон | a toothbrush | brushing_teeth | /
-comb | расчёска | шона | a hair comb | | /
-towel | полотенце | дастмол | a folded towel | | /
-potty | горшок | тувак | a baby potty | toilet_flush | /
+toothbrush | зубная щётка | чӯткаи дандон | a blue toothbrush with toothpaste | brushing_teeth | /
+comb | расчёска | шона | a pink plastic hair comb | | /
+towel | полотенце | дастмол | a folded blue towel | | /
+potty | горшок | тувак | a blue plastic baby potty chair | toilet_flush | /
 key | ключ | калид | a key | | /
 pillow | подушка | болишт | a pillow | | /
-blanket | одеяло | кӯрпа | a folded blanket | | /
+blanket | одеяло | кӯрпа | a folded colorful kids blanket | | /
 tv | телевизор | телевизор | a television | | /
 kettle | чайник | чойник | a kettle | pouring_water | /
 pot | кастрюля | дег | a cooking pot | | /
@@ -298,16 +298,16 @@ mirror | зеркало | оина | a round mirror | | /
 broom | веник | ҷорӯб | a broom | | /
 pail | ведро | сатил | a metal bucket | | /
 scissors | ножницы | қайчӣ | scissors | | /
-fridge | холодильник | яхдон | a refrigerator | | /
+fridge | холодильник | яхдон | !a white refrigerator in a kitchen | | /
 stove | плита | плита | a kitchen stove | | /
 bowl | миска | коса | a ceramic bowl | | /
 glass | стакан | стакан | an empty drinking glass | | /
 carpet | ковёр | қолин | a colorful carpet | | /
 box | коробка | қуттӣ | a cardboard box | | /
-bag | сумка | халта | a bag | | /
+bag | сумка | халта | a red handbag | | /
 basket | корзинка | сабад | a wicker basket | | /
 candle | свеча | шамъ | a burning candle | | /
-hammer | молоток | болға | a hammer | door_wood_knock | тук-тук / тақ-тақ
+hammer | молоток | болға | a hammer with a wooden handle | door_wood_knock | тук-тук / тақ-тақ
 cradle | колыбель | гаҳвора | a wooden baby cradle | | /
 #body
 eyes | глазки | чашм | a toddler face, close-up of eyes | | /
@@ -457,8 +457,8 @@ def parse():
         cid, ru, tj, prompt, snd, ono = f[:6]
         o = [x.strip() for x in ono.split("/")] if ono else ["", ""]
         o += [""] * (2 - len(o))
-        cards.append(dict(id=cid, cat=cat, ru=ru, tj=tj, snd=snd, ono_ru=o[0], ono_tj=o[1], subj=prompt,
-                          prompt=STYLE[style[cat]].format(p=prompt)))
+        cards.append(dict(id=cid, cat=cat, ru=ru, tj=tj, snd=snd, ono_ru=o[0], ono_tj=o[1], subj=prompt.lstrip("!"), scene=prompt.startswith("!"),
+                          prompt=STYLE["scene"].format(p=prompt[1:]) if prompt.startswith("!") else STYLE[style[cat]].format(p=prompt)))
     ids = [c["id"] for c in cards]
     assert len(ids) == len(set(ids)), "duplicate ids"
     return cards
