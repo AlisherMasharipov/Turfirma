@@ -87,12 +87,14 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .big{font-size:clamp(96px,26vmin,240px);line-height:.95;font-weight:900}
 .big .low{font-size:.55em;margin-left:.12em;opacity:.55}
 .pic{font-size:clamp(70px,18vmin,170px);line-height:1}
+.lbadge{position:absolute;top:12px;right:14px;min-width:1.3em;text-align:center;background:var(--grape);color:#fff;border-radius:22px;padding:2px 12px;font-size:clamp(34px,8vmin,58px);font-weight:900;line-height:1.2}
+.lbadge .low{opacity:.6;font-size:.7em;margin-left:.08em}
 .word{font-size:clamp(30px,7vmin,64px);font-weight:900;letter-spacing:.02em}
 .word b{color:var(--coral)}
 .fruitpic{font-size:clamp(130px,36vmin,300px);line-height:1}
 .counter{font-size:16px;color:var(--soft);position:absolute;top:14px;left:20px;font-variant-numeric:tabular-nums}
 .objs{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4vmin;max-width:94%}
-.obj{font-size:clamp(40px,9.5vmin,80px);line-height:1;padding:4px;border-radius:20px;transition:transform .2s}
+.obj{font-size:clamp(50px,13vmin,100px);line-height:1;padding:4px;border-radius:20px;transition:transform .2s}
 .obj.done{background:#fff3c4;transform:scale(1.12)}
 .obj .n{display:block;font-size:20px;color:var(--ocean);height:24px}
 .hint{position:absolute;font-size:44px;pointer-events:none;animation:tapme 1.2s ease-in-out infinite}
@@ -115,7 +117,9 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .opts.n3{grid-template-columns:repeat(3,minmax(0,280px))}
 .opts.n4{grid-template-columns:repeat(4,minmax(0,240px))}
 @media (max-aspect-ratio:1/1){.opts.n3,.opts.n4{grid-template-columns:repeat(2,minmax(0,280px))}}
-.opt{aspect-ratio:1;max-height:42vh;border-radius:36px;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;font-size:clamp(60px,17vmin,170px);font-weight:900;line-height:1;width:100%;margin:auto}
+.opt{aspect-ratio:1;max-height:42vh;border-radius:36px;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;font-size:clamp(76px,25vmin,190px);font-weight:900;line-height:1;width:100%;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.opt .fl{font-size:.26em;color:var(--grape)}
+.opt .mini{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-size:.36em;padding:0 8px;max-width:100%}
 .opt:active{transform:scale(.96)}
 .opt.no{animation:shake .45s;opacity:.35;pointer-events:none}
 .opt.yes{animation:win .7s forwards;background:#e7ffe9}
@@ -440,7 +444,7 @@ function goHome(){
   stopAll();
   $("#starCount").textContent = S.stars;
   const t = T();
-  const tiles = [["letters", S.settings.lang === "tj" ? "АБҒ" : "АБВ", t.letters],["fruits","🍎🍌",t.fruits],["numbers","123",t.numbers]];
+  const tiles = [["letters", S.settings.lang === "tj" ? "🐄🌸" : "🦒🍌", t.letters],["fruits","🍎🍌",t.fruits],["numbers","123",t.numbers]];
   const box = $("#tiles"); box.innerHTML = "";
   tiles.forEach(([k,ico,nm]) => {
     const b = document.createElement("button");
@@ -491,13 +495,13 @@ function renderCard(autoSay){
   counted = 0;
   const mark = `<span class="counter">${idx+1} / ${list.length}</span>`;
   if (topic === "letters") {
-    card.innerHTML = `${mark}<div class="big">${it.U}<span class="low">${it.l}</span></div><div class="pic">${it.emoji}</div><div class="word">${hl(it.word, it.l)}</div>`;
+    card.innerHTML = `${mark}<div class="lbadge">${it.U}<span class="low">${it.l}</span></div><div class="fruitpic">${it.emoji}</div><div class="word">${hl(it.word, it.l)}</div>`;
   } else if (topic === "fruits") {
     card.innerHTML = `${mark}<div class="fruitpic">${it.emoji}</div><div class="word">${it.word}</div>`;
   } else {
     let objs = "";
     for (let i = 0; i < it.n; i++) objs += `<button class="obj" data-i="${i}" aria-label="посчитать">${it.emoji}<span class="n"></span></button>`;
-    card.innerHTML = `${mark}<div class="big" style="font-size:clamp(80px,20vmin,190px)">${it.n}</div><div class="objs">${objs}</div><div class="hint" id="hand">👆</div>`;
+    card.innerHTML = `${mark}<div class="big" style="font-size:clamp(56px,13vmin,120px)">${it.n}</div><div class="objs">${objs}</div><div class="hint" id="hand">👆</div>`;
     const first = card.querySelector(".obj"), hand = card.querySelector("#hand");
     requestAnimationFrame(() => { const r = first.getBoundingClientRect(), c = card.getBoundingClientRect(); hand.style.left = (r.left - c.left + r.width*.45) + "px"; hand.style.top = (r.top - c.top + r.height*.55) + "px"; });
     card.querySelectorAll(".obj").forEach(o => o.addEventListener("click", e => { e.stopPropagation(); countObj(o); }));
@@ -537,7 +541,7 @@ async function speakItem(withBounce = true){
   showBubble();
   if (S.settings.repeat) { await wait(250); if (speakTok === myTok) await say(t.repeat(it.word)); }
   async function sayDefault(){
-    if (topic === "letters") return say([it.name + ".", it.word + "!"]);
+    if (topic === "letters") return say([it.word + "!", it.name + "."]);
     if (topic === "fruits") return say(it.word + "!");
     return say(it.word + "!");
   }
@@ -621,11 +625,14 @@ function pickTarget(pool){
 const shuffle = a => { for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 function question(it){
   const t = T();
-  if (topic === "letters") return t.whereLetter(it.name);
   if (topic === "numbers") return t.whereNum(it.word);
   return t.where(it.word);
 }
-function face(it){ return topic === "letters" ? it.U : topic === "numbers" ? String(it.n) : it.emoji; }
+function face(it){
+  if (topic === "letters") return `<span>${it.emoji}</span><span class="fl">${it.U}</span>`;
+  if (topic === "numbers") return `<span class="mini">${it.emoji.repeat(it.n)}</span><span class="fl">${it.n}</span>`;
+  return it.emoji;
+}
 function newRound(){
   busy = false;
   const pool = introduced(), all = items(topic);
@@ -639,8 +646,7 @@ function newRound(){
   const box = $("#opts"); box.className = "opts n" + opts.length; box.innerHTML = "";
   opts.forEach(it => {
     const b = document.createElement("button");
-    b.className = "opt"; b.textContent = face(it); b.setAttribute("aria-label", it.word);
-    if (topic === "letters") b.style.color = ["var(--grape)","var(--coral)","var(--ocean)","var(--leaf)"][opts.indexOf(it)];
+    b.className = "opt"; b.innerHTML = face(it); b.setAttribute("aria-label", it.word);
     b.onclick = () => answer(it, b);
     box.appendChild(b);
   });
@@ -663,7 +669,7 @@ async function answer(it, el){
     if (pool.every(x => (p.items[x.id]?.box || 0) >= 2) && p.intro < items(topic).length) p.intro++;
     save();
     const praise = t.praise[Math.floor(Math.random()*t.praise.length)];
-    await say(topic === "letters" ? [praise, it.name + ".", it.word + "!"] : [praise, it.word + "!"]);
+    await say([praise, it.word + "!"]);
     if (S.stars % 5 === 0) await giveSticker();
     await wait(300);
     if (current === "topic" && mode === "find") newRound();
@@ -673,7 +679,7 @@ async function answer(it, el){
     F.tries++;
     // after a second miss, show the answer (errorless learning — no frustration)
     if (F.tries >= 2) [...$("#opts").children].forEach(b => { if (b.getAttribute("aria-label") === F.target.word) b.classList.add("glow"); });
-    say([t.wrong(topic === "letters" ? it.name : it.word), question(F.target)]);
+    say([t.wrong(it.word), question(F.target)]);
   }
 }
 async function giveSticker(){
