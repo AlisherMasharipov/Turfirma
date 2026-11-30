@@ -11,7 +11,7 @@ from transformers import CLIPModel, CLIPProcessor
 sys.path.insert(0, os.path.dirname(__file__))
 from catalog import parse
 
-N, KEEP = 3, 2
+N, KEEP = int(os.environ.get("N", 3)), 2
 model_dir, clip_dir, out = sys.argv[1:4]
 only = set(sys.argv[4:])
 os.makedirs(out, exist_ok=True)

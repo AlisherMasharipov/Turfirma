@@ -15,37 +15,35 @@ COVER_IDS = ["cat", "cow", "a_catsleep", "ball", "apple", "dog", "teddy", "a_boy
 
 
 def autocrop(im):
-    """Objects on a plain table: crop around the object with a margin and whiten the background.
-    The background (with its vignette) is modelled as a smooth quadratic surface fitted to the border."""
+    """Objects on a plain grey table: find the object (coloured or dark pixels), crop around it with
+    a margin, and whiten the background (smooth surface fitted to everything that is not the object)."""
     a = np.asarray(im).astype(np.float32)
     h, w, _ = a.shape
+    mx, mn = a.max(2), a.min(2)
+    sat = (mx - mn) / np.maximum(mx, 1)
+    mask = (sat > .24) | (mx < 90)
+    if mask.mean() < .004 or mask.mean() > .8:
+        return im
+    ys, xs = np.nonzero(mask)
+    x0, x1 = np.percentile(xs, [.5, 99.5]); y0, y1 = np.percentile(ys, [.5, 99.5])
+    side = max(x1 - x0, y1 - y0) * 1.28
+    if side > 0.97 * w:
+        return im
+    side = int(max(side, 0.4 * w))
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     yy, xx = np.mgrid[0:h, 0:w]
     X, Y = xx / w - .5, yy / h - .5
     basis = np.stack([np.ones_like(X), X, Y, X * X, Y * Y, X * Y], -1)
-    band = np.zeros((h, w), bool); band[:14] = band[-14:] = True; band[:, :14] = band[:, -14:] = True
-    coef, *_ = np.linalg.lstsq(basis[band], a[band], rcond=None)
-    bgimg = basis @ coef
-    resid = np.abs(a[band] - bgimg[band]).mean()
-    if resid > 14:
-        return im
-    mask = np.abs(a - bgimg).sum(2) > 60
-    ys, xs = np.nonzero(mask)
-    if len(xs) < 300:
-        return im
-    x0, x1 = np.percentile(xs, [.5, 99.5]); y0, y1 = np.percentile(ys, [.5, 99.5])
-    side = max(x1 - x0, y1 - y0) * 1.3
-    if side > 0.95 * w:
-        return im
-    side = max(side, 0.42 * w)
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    white = np.clip(a * (250.0 / np.maximum(bgimg, 1)), 0, 255)
-    big = np.full((int(side) + 2 * w, int(side) + 2 * h, 3), 250, np.float32)
-    big = np.full((h + 2 * int(side), w + 2 * int(side), 3), 250, np.float32)
-    o = int(side)
+    bgm = ~mask
+    sel = bgm & ((xx + yy) % 7 == 0)
+    coef, *_ = np.linalg.lstsq(basis[sel], a[sel], rcond=None)
+    bg = np.clip(basis @ coef, 60, 255)
+    white = np.clip(a * (248.0 / bg), 0, 255)
+    o = side
+    big = np.full((h + 2 * o, w + 2 * o, 3), 248, np.float32)
     big[o:o + h, o:o + w] = white
     left, top = int(cx - side / 2) + o, int(cy - side / 2) + o
-    crop = big[top:top + int(side), left:left + int(side)]
-    return Image.fromarray(crop.astype(np.uint8))
+    return Image.fromarray(big[top:top + side, left:left + side].astype(np.uint8))
 
 
 def main(src, out):
