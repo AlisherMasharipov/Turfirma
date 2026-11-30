@@ -57,14 +57,42 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .stars{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:8px 16px;font-size:22px;box-shadow:0 5px 0 rgba(43,42,76,.1);font-variant-numeric:tabular-nums}
 
 /* Home */
-.tiles{flex:1;width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;align-content:center;min-height:0}
+.tiles{flex:1;width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:center;min-height:0}
 .tile{border-radius:36px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;min-height:150px;
   box-shadow:0 10px 0 rgba(0,0,0,.14);position:relative;overflow:hidden}
 .tile:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.14)}
 .tile .ico{font-size:clamp(56px,12vmin,104px);line-height:1}
 .tile .nm{font-size:clamp(24px,4.5vmin,36px)}
 .tile .mt{position:absolute;top:12px;right:16px;font-size:15px;background:rgba(255,255,255,.28);border-radius:999px;padding:3px 10px}
-.t-letters{background:var(--grape)}.t-fruits{background:var(--leaf)}.t-numbers{background:var(--ocean)}
+.t-letters{background:var(--grape)}.t-fruits{background:var(--leaf)}.t-numbers{background:var(--ocean)}.t-verbs{background:var(--coral)}
+/* Action scenes: the picture moves the way the verb says */
+.scene{font-size:clamp(110px,30vmin,260px);line-height:1;display:inline-block;position:relative;white-space:nowrap}
+.scene{padding-block:.1em}
+.scene.duo{font-size:clamp(76px,20vmin,170px)}
+.opt .scene{font-size:.8em}
+.opt .scene.duo{font-size:.46em}
+.a-run{animation:aRun 1.4s ease-in-out infinite}
+@keyframes aRun{0%,100%{transform:translateX(-14%) rotate(-4deg)}50%{transform:translateX(14%) rotate(4deg)}}
+.a-jump{animation:aJump .9s ease-in-out infinite}
+@keyframes aJump{0%,100%{transform:translateY(0) scaleY(1)}10%{transform:translateY(0) scaleY(.85)}45%{transform:translateY(-22%) scaleY(1.05)}}
+.a-sleep{animation:aSleep 3s ease-in-out infinite}
+.a-sleep::after{content:"💤";position:absolute;right:-.35em;top:-.2em;font-size:.4em;animation:zz 2s ease-in-out infinite}
+@keyframes aSleep{50%{transform:scale(1.05)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,10px)}50%{opacity:1}100%{opacity:0;transform:translate(10px,-20px)}}
+.a-swim{animation:aSwim 2s ease-in-out infinite}
+@keyframes aSwim{0%,100%{transform:translateX(-10%) rotate(-6deg)}50%{transform:translateX(10%) translateY(6%) rotate(6deg)}}
+.a-fly{animation:aFly 2.2s ease-in-out infinite}
+@keyframes aFly{0%,100%{transform:translate(-12%,6%) rotate(-8deg)}50%{transform:translate(12%,-14%) rotate(8deg)}}
+.a-dance{animation:aDance 1s ease-in-out infinite}
+@keyframes aDance{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg) translateY(-6%)}}
+.a-chomp{animation:aChomp .8s ease-in-out infinite}
+@keyframes aChomp{0%,100%{transform:scale(1)}50%{transform:scale(1.08,.94)}}
+.a-wiggle{animation:aWiggle 1.6s ease-in-out infinite}
+@keyframes aWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.a-shake{animation:aShake .6s ease-in-out infinite}
+@keyframes aShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5%)}75%{transform:translateX(5%)}}
+.a-nod{animation:aNod 1.2s ease-in-out infinite}
+@keyframes aNod{0%,100%{transform:translateY(0)}50%{transform:translateY(6%) rotate(3deg)}}
 .shelf{width:100%;max-width:1100px;min-height:56px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:36px;background:rgba(255,255,255,.55);border-radius:24px;padding:6px 10px;box-sizing:border-box}
 .shelf .empty{font-size:16px;color:var(--soft);align-self:center}
 
@@ -176,7 +204,7 @@ input[type=range]{width:160px;accent-color:var(--grape)}
 
 <section class="screen" id="start">
   <div class="logo" id="logo"><span class="l">А</span><span class="l">Б</span><span class="l">В</span> 🍎</div>
-  <div class="sub" id="startSub">Буквы, фрукты и цифры для малышей</div>
+  <div class="sub" id="startSub">Буквы, фрукты, цифры и действия для малышей</div>
   <button class="play" id="playBtn" aria-label="Играть">▶</button>
   <div class="langs" id="startLangs"></div>
 </section>
@@ -263,18 +291,39 @@ const FRUITS = [ // id, emoji, ru, tj
  ["pineapple","🍍","ананас","ананас"],["kiwi","🥝","киви","киви"],["mango","🥭","манго","манго"]
 ];
 const NUM_RU = ["один","два","три","четыре","пять","шесть","семь","восемь","девять","десять"];
+// Действия: id, картинка, кто (рус), что делает (рус), кто (тоҷ), что делает (тоҷ), анимация
+const VERBS = [
+ ["play","👦⚽","Мальчик","играет","Писарак","бозӣ мекунад","wiggle"],
+ ["run","🏃‍♂️","Мальчик","бежит","Писарак","медавад","run"],
+ ["sleep","😴","Малыш","спит","Кӯдак","мехобад","sleep"],
+ ["eat","👧🍎","Девочка","ест","Духтарак","мехӯрад","chomp"],
+ ["drink","👶🍼","Малыш","пьёт","Кӯдак","менӯшад","chomp"],
+ ["fly","🕊️","Птичка","летит","Парранда","парвоз мекунад","fly"],
+ ["dance","💃","Девочка","танцует","Духтарак","рақс мекунад","dance"],
+ ["swim","🏊‍♂️","Мальчик","плавает","Писарак","шино мекунад","swim"],
+ ["jump","🐸","Лягушка","прыгает","Қурбоққа","мепарад","jump"],
+ ["cry","😭","Малыш","плачет","Кӯдак","гиря мекунад","shake"],
+ ["laugh","😆","Девочка","смеётся","Духтарак","механдад","jump"],
+ ["bark","🐶","Собака","лает","Саг","аккос мезанад","nod"],
+ ["read","👵📖","Бабушка","читает","Бибӣ","китоб мехонад","nod"],
+ ["draw","👧🎨","Девочка","рисует","Духтарак","расм мекашад","wiggle"],
+ ["sing","👧🎤","Девочка","поёт","Духтарак","суруд мехонад","dance"],
+ ["cook","👩‍🍳","Мама","готовит","Модар","хӯрок мепазад","wiggle"],
+ ["bike","🚴‍♂️","Папа","едет","Падар","велосипед меронад","run"],
+ ["bath","🛁","Малыш","купается","Кӯдак","оббозӣ мекунад","shake"]
+];
 const NUM_TJ = ["як","ду","се","чор","панҷ","шаш","ҳафт","ҳашт","нӯҳ","даҳ"];
 const NUM_OBJ = ["🍎","🍌","🍓","🍊","🐥","🎈","⭐","🐟","🌸","🦋"];
 const STICKERS = ["🦄","🐼","🦋","🌈","🚀","🐳","🦁","🐸","🌟","🍭","🎀","🐞","🐬","🦊","🐧","🌻","🧸","🚂","🐙","🍩"];
 
 const TXT = {
- ru:{ name:"Рус", letters:"Буквы", fruits:"Фрукты", numbers:"Цифры", learn:"Смотреть", find:"Найди", sub:"Буквы, фрукты и цифры для малышей",
+ ru:{ name:"Рус", letters:"Буквы", fruits:"Фрукты", numbers:"Цифры", verbs:"Действия", who:v=>`Кто ${v}?`, learn:"Смотреть", find:"Найди", sub:"Буквы, фрукты, цифры и действия для малышей",
    repeatBubble:"👄 Повтори!", repeat:w=>`Скажи: ${w}!`,
    where:w=>`Где ${w}?`, whereLetter:n=>`Где буква ${n}?`, whereNum:n=>`Где ${n}?`,
    wrong:w=>`Это ${w}.`, praise:["Молодец!","Умница!","Правильно!","Ура!","Отлично!","Здорово!"],
    sticker:"Наклейка!", stickerSay:"Ура! Наклейка!", rest:"Пора отдохнуть!", restS:"Ты сегодня молодец. Поиграем потом!", restSay:"Ты молодец! Пора отдохнуть.",
    hello:"Привет! Давай играть!", noStickers:"Здесь будут наклейки за правильные ответы" },
- tj:{ name:"Тоҷ", letters:"Ҳарфҳо", fruits:"Меваҳо", numbers:"Рақамҳо", learn:"Тамошо", find:"Ёб", sub:"Ҳарфҳо, меваҳо ва рақамҳо барои кӯдакон",
+ tj:{ name:"Тоҷ", letters:"Ҳарфҳо", fruits:"Меваҳо", numbers:"Рақамҳо", verbs:"Амалҳо", who:v=>`Кӣ ${v}?`, learn:"Тамошо", find:"Ёб", sub:"Ҳарфҳо, меваҳо, рақамҳо ва амалҳо барои кӯдакон",
    repeatBubble:"👄 Такрор кун!", repeat:w=>`Бигӯ: ${w}!`,
    where:w=>`${w} куҷост?`, whereLetter:n=>`Ҳарфи ${n} куҷост?`, whereNum:n=>`${n} куҷост?`,
    wrong:w=>`Ин ${w}.`, praise:["Офарин!","Баракалло!","Дуруст!","Хеле хуб!","Аъло!"],
@@ -285,6 +334,7 @@ const T = () => TXT[S.settings.lang];
 
 function items(topic, lang = S.settings.lang){
   if (topic === "letters") return (lang === "tj" ? TJ_LETTERS : RU_LETTERS).map(([U,l,name,word,emoji]) => ({id:U, U, l, name, word, emoji}));
+  if (topic === "verbs") return VERBS.map(([id,emoji,rs,rv,ts,tv,anim]) => { const subj = lang === "tj" ? ts : rs, verb = lang === "tj" ? tv : rv; return {id, emoji, anim: anim + (emoji.includes("\u200d") || [...emoji.replace(/\ufe0f/g,"")].length < 2 ? "" : " duo"), subj, verb, word: subj + " " + verb}; });
   if (topic === "fruits") return FRUITS.map(([id,emoji,ru,tj]) => ({id, emoji, word: lang === "tj" ? tj : ru}));
   const w = lang === "tj" ? NUM_TJ : NUM_RU;
   return w.map((word,i) => ({id:String(i+1), n:i+1, word, emoji:NUM_OBJ[i]}));
@@ -444,7 +494,7 @@ function goHome(){
   stopAll();
   $("#starCount").textContent = S.stars;
   const t = T();
-  const tiles = [["letters", S.settings.lang === "tj" ? "🐄🌸" : "🦒🍌", t.letters],["fruits","🍎🍌",t.fruits],["numbers","123",t.numbers]];
+  const tiles = [["letters", S.settings.lang === "tj" ? "🐄🌸" : "🦒🍌", t.letters],["fruits","🍎🍌",t.fruits],["numbers","123",t.numbers],["verbs","👦⚽",t.verbs]];
   const box = $("#tiles"); box.innerHTML = "";
   tiles.forEach(([k,ico,nm]) => {
     const b = document.createElement("button");
@@ -496,6 +546,8 @@ function renderCard(autoSay){
   const mark = `<span class="counter">${idx+1} / ${list.length}</span>`;
   if (topic === "letters") {
     card.innerHTML = `${mark}<div class="lbadge">${it.U}<span class="low">${it.l}</span></div><div class="fruitpic">${it.emoji}</div><div class="word">${hl(it.word, it.l)}</div>`;
+  } else if (topic === "verbs") {
+    card.innerHTML = `${mark}<div class="scene a-${it.anim}">${it.emoji}</div><div class="word">${it.subj} <b>${it.verb}</b></div>`;
   } else if (topic === "fruits") {
     card.innerHTML = `${mark}<div class="fruitpic">${it.emoji}</div><div class="word">${it.word}</div>`;
   } else {
@@ -539,7 +591,7 @@ async function speakItem(withBounce = true){
   if (speakTok !== myTok) return; // interrupted by another tap
   if (topic === "numbers") return;
   showBubble();
-  if (S.settings.repeat) { await wait(250); if (speakTok === myTok) await say(t.repeat(it.word)); }
+  if (S.settings.repeat) { await wait(250); if (speakTok === myTok) await say(t.repeat(it.verb || it.word)); }
   async function sayDefault(){
     if (topic === "letters") return say([it.word + "!", it.name + "."]);
     if (topic === "fruits") return say(it.word + "!");
@@ -626,11 +678,13 @@ const shuffle = a => { for (let i = a.length-1; i > 0; i--) { const j = Math.flo
 function question(it){
   const t = T();
   if (topic === "numbers") return t.whereNum(it.word);
+  if (topic === "verbs") return t.who(it.verb);
   return t.where(it.word);
 }
 function face(it){
   if (topic === "letters") return `<span>${it.emoji}</span><span class="fl">${it.U}</span>`;
   if (topic === "numbers") return `<span class="mini">${it.emoji.repeat(it.n)}</span><span class="fl">${it.n}</span>`;
+  if (topic === "verbs") return `<span class="scene a-${it.anim}">${it.emoji}</span>`;
   return it.emoji;
 }
 function newRound(){
@@ -679,7 +733,7 @@ async function answer(it, el){
     F.tries++;
     // after a second miss, show the answer (errorless learning — no frustration)
     if (F.tries >= 2) [...$("#opts").children].forEach(b => { if (b.getAttribute("aria-label") === F.target.word) b.classList.add("glow"); });
-    say([t.wrong(it.word), question(F.target)]);
+    say([topic === "verbs" ? it.word + "." : t.wrong(it.word), question(F.target)]);
   }
 }
 async function giveSticker(){
@@ -734,7 +788,7 @@ function openParent(){
   const {v, native} = pickVoice();
   const voiceName = v ? `${v.name} (${v.lang})` : (hasSynth ? "голос по умолчанию" : "нет голоса в этом браузере");
   const tjVoice = voices.some(x => /^tg/i.test(x.lang));
-  const progRows = ["letters","fruits","numbers"].map(k => {
+  const progRows = ["letters","fruits","numbers","verbs"].map(k => {
     const total = items(k).length, m = mastered(k), p = prog(k);
     return `<div class="row"><label>${TXT[s.lang][k]}</label><div class="pbar"><i style="width:${Math.round(m/total*100)}%"></i></div><span>${m}/${total} выучено · в игре ${Math.min(p.intro||4,total)}</span></div>`;
   }).join("");
