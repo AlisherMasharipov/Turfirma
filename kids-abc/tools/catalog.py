@@ -243,28 +243,28 @@ tambourine | бубен | доира | a tambourine drum | | бум-бум / б�
 pipe | дудочка | сурнай | a wooden toy recorder flute | | ду-ду / ду-ду
 guitar | гитара | гитара | an acoustic guitar | | /
 #clothes
-hat | шапка | кулоҳ | a knitted winter hat | | /
-jacket | куртка | куртка | a kids winter jacket | | /
-dress | платье | курта | a girls dress | | /
-pants | штаны | шим | kids pants | | /
+hat | шапка | кулоҳ | a red knitted winter hat with a pompom | | /
+jacket | куртка | куртка | a blue kids winter jacket | | /
+dress | платье | курта | a pink girls dress | | /
+pants | штаны | шим | blue kids jeans | | /
 socks | носки | ҷӯроб | a pair of socks | | /
 shoes | ботинки | пойафзол | a pair of kids shoes | | /
 boots | сапоги | мӯза | a pair of rubber boots | | /
-mittens | варежки | дастпӯшак | a pair of mittens | | /
-tshirt | футболка | футболка | a kids t-shirt | | /
-scarf | шарф | шарф | a knitted scarf | | /
-skirt | юбка | юбка | a girls skirt | | /
-sweater | кофта | жакет | a kids sweater | | /
+mittens | варежки | дастпӯшак | a pair of red knitted mittens | | /
+tshirt | футболка | футболка | a yellow kids t-shirt | | /
+scarf | шарф | шарф | a striped colorful knitted scarf | | /
+skirt | юбка | юбка | a pink girls skirt | | /
+sweater | кофта | жакет | a green kids sweater | | /
 slippers | тапочки | шиппак | a pair of slippers | | /
 pajamas | пижама | пижама | kids pajamas | | /
 glasses | очки | айнак | eyeglasses | | /
-umbrella | зонтик | чатр | an open umbrella | rain | кап-кап / чак-чак
+umbrella | зонтик | чатр | an open colorful umbrella | rain | кап-кап / чак-чак
 diaper | подгузник | памперс | a baby diaper | | /
 belt | ремень | камар | a leather belt | | /
-tubeteika | тюбетейка | тоқӣ | a traditional embroidered skullcap tubeteika | | /
+tubeteika | тюбетейка | тоқӣ | a traditional round black embroidered Uzbek doppi hat with white pattern | | /
 sandals | сандалии | сандал | a pair of kids sandals | | /
-shorts | шорты | шорт | kids shorts | | /
-coat | пальто | палто | a kids coat | | /
+shorts | шорты | шорт | blue kids shorts | | /
+coat | пальто | палто | a red kids coat | | /
 #home
 cup | чашка | пиёла | a cup | | /
 spoon | ложка | қошуқ | a spoon | | /
