@@ -91,15 +91,15 @@ parrot | попугай | тӯтӣ | a colorful parrot on a branch | | /
 eagle | орёл | уқоб | an eagle sitting | | /
 swan | лебедь | қу | a white swan swimming | | /
 butterfly | бабочка | шапалак | a colorful butterfly with open wings | | /
-bee | пчела | занбӯр | a honey bee | insects | ж-ж-ж / виз-виз
+bee | пчела | занбӯр | one honey bee sitting on a yellow flower | insects | ж-ж-ж / виз-виз
 ladybug | божья коровка | кафшдӯзак | a red ladybug on a leaf | | /
 ant | муравей | мӯрча | an ant | | /
-snail | улитка | ҳалазун | a snail with a shell | | /
+snail | улитка | ҳалазун | one garden snail crawling on a leaf, side view | | /
 spider | паук | тортанак | a spider | | /
-fish | рыбка | моҳӣ | a goldfish | water_drops | буль-буль / ғулп-ғулп
-whale | кит | наҳанг | a blue whale in the ocean | sea_waves | /
+fish | рыбка | моҳӣ | one single goldfish, side view | water_drops | буль-буль / ғулп-ғулп
+whale | кит | наҳанг | a big humpback whale jumping out of the ocean, the whole whale visible | sea_waves | /
 dolphin | дельфин | дельфин | a dolphin jumping out of water | sea_waves | /
-octopus | осьминог | ҳаштпо | an orange octopus | | /
+octopus | осьминог | ҳаштпо | a cute orange octopus with a big round head and eyes, the whole octopus visible, underwater | | /
 crab | краб | харчанг | a red crab | | /
 starfish | морская звезда | ситораи баҳрӣ | an orange starfish | | /
 #fruits
@@ -435,7 +435,7 @@ brown | коричневый | қаҳваранг | a single brown ball | | /
 """
 
 STYLE = {
- "object": "a professional studio product photo of {p}, the whole object fully visible in the center with lots of empty space around it, isolated on a plain white background, soft shadow, sharp focus, high detail",
+ "object": "a product photo of one {p} on a white table, front view, in the middle of the picture with white space around it, soft light, sharp focus, realistic",
  "animal": "a professional photo of {p}, the whole animal fully visible in the center, plain light background, soft natural light, sharp focus, high detail, realistic",
  "body": "a professional bright photo of {p}, soft light, realistic, sharp focus",
  "scene": "a professional bright cheerful photo of {p}, realistic, simple background, sharp focus, high detail",

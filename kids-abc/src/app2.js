@@ -67,7 +67,7 @@ async function goHome(){
     let sect = "";
     for (const a of ACTS) {
       if (a.sect !== sect) { sect = a.sect; const h = document.createElement("div"); h.className = "sect"; h.style.gridColumn = "1/-1"; h.textContent = SECTS[sect]; box.appendChild(h); }
-      const b = document.createElement("button"); b.className = "tile";
+      const b = document.createElement("button"); b.className = "tile"; b.dataset.act = a.id;
       b.innerHTML = tileHTML(a.cover, L() === "tj" ? a.tj : a.ru, a.sub, "", a.icon);
       b.onclick = () => { sfx.tap(); a.go(); };
       box.appendChild(b);
