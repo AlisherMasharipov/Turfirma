@@ -368,7 +368,7 @@ a_dogrun | собака бежит | саг медавад | a dog running on gr
 a_boyeat | мальчик ест | писарча мехӯрад | a little boy eating with a spoon | | ням-ням / ням-ням
 a_girldrink | девочка пьёт | духтарча менӯшад | a little girl drinking water from a cup | drinking_sipping | /
 a_babysleep | малыш спит | кӯдак мехобад | a baby sleeping in a crib | snoring | /
-a_babycry | малыш плачет | кӯдак гиря мекунад | a baby crying | crying_baby | а-а-а / инга-инга
+a_babycry | малыш плачет | кӯдак гиря мекунад | a sad baby crying with tears on the cheeks | crying_baby | а-а-а / инга-инга
 a_girllaugh | девочка смеётся | духтарча механдад | a little girl laughing | laughing | ха-ха / ха-ха
 a_birdfly | птичка летит | парранда парвоз мекунад | a bird flying with open wings | chirping_birds | /
 a_fishswim | рыбка плавает | моҳӣ шино мекунад | a fish swimming underwater | water_drops | /
@@ -392,7 +392,7 @@ a_girlsing | девочка поёт | духтарча суруд мехона�
 a_boybuild | мальчик строит | писарча месозад | a little boy building a tower of blocks | | /
 a_girlpet | девочка гладит | духтарча навозиш мекунад | a little girl petting a cat | cat | /
 a_babywave | малыш машет | кӯдак даст меафшонад | a toddler waving hand | | пока-пока / хайр-хайр
-a_kidsclap | дети хлопают | кӯдакон каф мезананд | children clapping hands | clapping | хлоп-хлоп / шап-шап
+a_kidsclap | дети хлопают | кӯдакон каф мезананд | two smiling children clapping their hands together | clapping | хлоп-хлоп / шап-шап
 a_boydig | мальчик копает | писарча мекобад | a little boy digging sand with a shovel | | /
 a_duckswim | утка плавает | мурғобӣ шино мекунад | a duck swimming on a pond | water_drops | кря-кря / ғоқ-ғоқ
 a_dogeat | собака ест | саг мехӯрад | a dog eating from a bowl | dog | ням-ням / ням-ням
@@ -404,11 +404,11 @@ a_girlsleep | девочка спит | духтарча мехобад | a litt
 a_boydrink | мальчик пьёт | писарча менӯшад | a little boy drinking juice | drinking_sipping | /
 a_dadsleep | папа спит | дада мехобад | a father sleeping on a sofa | snoring | /
 a_girljump | девочка прыгает | духтарча меҷаҳад | a little girl jumping on a trampoline | footsteps | прыг-скок / ҷаҳ-ҷаҳ
-a_boycry | мальчик плачет | писарча гиря мекунад | a little boy crying | crying_baby | /
+a_boycry | мальчик плачет | писарча гиря мекунад | a sad little boy crying with tears on the cheeks | crying_baby | /
 a_catplay | кошка играет | гурба бозӣ мекунад | a kitten playing with a ball of yarn | cat | /
 a_frogjump | лягушка прыгает | қурбоққа меҷаҳад | a frog jumping | frog | ква-ква / қур-қур
 a_dadrun | папа бежит | дада медавад | a father running | footsteps | /
-a_momsing | мама поёт | оча суруд мехонад | a mother singing to a baby | | ля-ля / ла-ла
+a_momsing | мама поёт | оча суруд мехонад | a mother holding her baby and singing a lullaby | | ля-ля / ла-ла
 #places
 house | дом | хона | a small house with a garden | | /
 kindergarten | детский сад | кӯдакистон | a colorful kindergarten building | laughing | /
