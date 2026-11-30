@@ -172,7 +172,7 @@ plov | плов | палов | a plate of plov with carrots | | /
 samsa | самса | самбӯса | baked samsa pastries | | /
 cookie | печенье | печенье | a round cookie | | /
 cake | торт | торт | a birthday cake | | /
-candy | конфета | конфет | a round candy in a shiny red wrapper with twisted ends | | /
+candy | конфета | конфет | a big colorful swirl lollipop candy on a stick | | /
 icecream | мороженое | яхмос | an ice cream cone | | /
 yogurt | йогурт | ҷурғот | a cup of yogurt | | /
 honey | мёд | асал | a jar of honey | | /
