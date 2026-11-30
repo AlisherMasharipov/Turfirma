@@ -104,7 +104,7 @@ crab | краб | харчанг | a red crab | | /
 starfish | морская звезда | ситораи баҳрӣ | an orange starfish | | /
 #fruits
 apple | яблоко | себ | a red apple | | /
-banana | банан | банан | a yellow banana | | /
+banana | банан | банан | a bunch of three ripe yellow bananas | | /
 pear | груша | нок | a green pear | | /
 grapes | виноград | ангур | a bunch of green grapes | | /
 watermelon | арбуз | тарбуз | a watermelon with a slice cut out | | /
@@ -120,7 +120,7 @@ plum | слива | олу | a purple plum | | /
 pomegranate | гранат | анор | a red pomegranate | | /
 pineapple | ананас | ананас | a pineapple | | /
 kiwi | киви | киви | a kiwi fruit cut in half | | /
-mango | манго | манго | a mango | | /
+mango | манго | манго | a whole ripe red and yellow mango fruit | | /
 raspberry | малина | тамашк | a few red raspberries | | /
 persimmon | хурма | хурмо | a persimmon fruit | | /
 fig | инжир | анҷир | a fig fruit | | /
@@ -172,7 +172,7 @@ plov | плов | палов | a plate of plov with carrots | | /
 samsa | самса | самбӯса | baked samsa pastries | | /
 cookie | печенье | печенье | a round cookie | | /
 cake | торт | торт | a birthday cake | | /
-candy | конфета | конфет | a wrapped candy | | /
+candy | конфета | конфет | a round candy in a shiny red wrapper with twisted ends | | /
 icecream | мороженое | яхмос | an ice cream cone | | /
 yogurt | йогурт | ҷурғот | a cup of yogurt | | /
 honey | мёд | асал | a jar of honey | | /
@@ -185,7 +185,7 @@ pancakes | блины | блин | a stack of pancakes | | /
 dumplings | пельмени | тушбера | a plate of dumplings | | /
 manti | манты | манту | steamed manti dumplings | | /
 kebab | шашлык | кабоб | kebab on skewers | | /
-sugar | сахар | шакар | sugar cubes | | /
+sugar | сахар | шакар | a white bowl full of sugar cubes | | /
 salt | соль | намак | a salt shaker | | /
 noodles | лапша | угро | a bowl of noodle soup | | /
 popcorn | попкорн | попкорн | a bowl of popcorn | | /
@@ -240,7 +240,7 @@ toytrain | паровозик | қаторача | a wooden toy train | train | 
 crayons | карандаши | қаламҳо | a box of colored crayons | | /
 playdough | пластилин | пластилин | colorful play dough | | /
 tambourine | бубен | доира | a tambourine drum | | бум-бум / бум-бум
-pipe | дудочка | сурнай | a wooden toy recorder flute | | ду-ду / ду-ду
+pipe | труба | карнай | a shiny golden toy trumpet | | ту-ту / ту-ту
 guitar | гитара | гитара | an acoustic guitar | | /
 #clothes
 hat | шапка | кулоҳ | a red knitted winter hat with a pompom | | /
