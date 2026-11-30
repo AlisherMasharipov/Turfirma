@@ -20,6 +20,7 @@ CATS = [
  ("body", "Тело", "Бадан", "body"),
  ("nature", "Природа", "Табиат", "scene"),
  ("people", "Люди", "Одамон", "scene"),
+ ("places", "Места", "Ҷойҳо", "scene"),
  ("actions", "Что делает?", "Чӣ кор мекунад?", "scene"),
  ("colors", "Цвета", "Рангҳо", "object"),
 ]
@@ -39,11 +40,13 @@ hen | курица | мурғ | a brown hen standing | hen | ко-ко / қуд-
 rooster | петух | хурӯс | a colorful rooster standing | rooster | ку-ка-ре-ку / қу-қу-қу
 chick | цыплёнок | чӯҷа | a fluffy yellow baby chick | chirping_birds | пи-пи / чий-чий
 duck | утка | мурғобӣ | a white duck standing | | кря-кря / ғоқ-ғоқ
-goose | гусь | ғоз | a white goose standing | | га-га / ғоқ-ғоқ
+goose | гусь | ғоз | a domestic grey goose standing on grass, side view, one bird | | га-га / ғоқ-ғоқ
 rabbit | кролик | харгӯш | a fluffy grey rabbit sitting | | /
-donkey | ослик | хар | a grey donkey standing | | иа-иа / иа-иа
+donkey | ослик | хар | a grey donkey standing, side view, the whole donkey from ears to hooves, far away | | иа-иа / иа-иа
 turkey | индюк | мурғи марҷон | a turkey bird standing | | /
-camel | верблюд | уштур | a camel standing | | /
+camel | верблюд | уштур | a camel standing in the desert, side view, the whole camel from head to feet, far away | | /
+calf | телёнок | гӯсола | a cute calf standing | cow | му-у / мӯ-ӯ
+lamb | ягнёнок | барра | a cute white lamb standing | sheep | бе-е / баъ-баъ
 #wild
 bear | медведь | хирс | a brown bear standing on four legs | | р-р-р / ғ-ғ-ғ
 wolf | волк | гург | a grey wolf standing | | у-у-у / уӯ-ӯ
@@ -55,7 +58,7 @@ deer | олень | гавазн | a deer with antlers standing | | /
 lion | лев | шер | a male lion with a big mane | | р-р-р / ғурр
 tiger | тигр | паланг | a tiger standing | | р-р-р / ғурр
 elephant | слон | фил | an elephant standing | | ту-у / ту-у
-giraffe | жираф | заррофа | a giraffe standing, full body | | /
+giraffe | жираф | заррофа | a giraffe standing on savanna, side view, the whole giraffe from head to hooves, far away | | /
 zebra | зебра | гӯрасп | a zebra standing | | /
 monkey | обезьяна | маймун | a cute monkey sitting | | у-а-а / у-а-а
 hippo | бегемот | бегемот | a hippopotamus standing | | /
@@ -64,11 +67,21 @@ panda | панда | панда | a giant panda sitting | | /
 kangaroo | кенгуру | кенгуру | a kangaroo standing | | /
 raccoon | енот | енот | a raccoon standing | | /
 mouse | мышка | муш | a small grey mouse | | пи-пи / чий-чий
-snake | змея | мор | a green snake coiled | | ш-ш-ш / ш-ш-ш
+snake | змея | мор | a green snake with its head raised looking at the camera | | ш-ш-ш / ш-ш-ш
 turtle | черепаха | сангпушт | a tortoise walking | | /
 frog | лягушка | қурбоққа | a green frog sitting | frog | ква-ква / қур-қур
 owl | сова | бум | an owl sitting on a branch | | у-ху / ку-ку
 penguin | пингвин | пингвин | a penguin standing | | /
+rhino | носорог | каркадан | a rhinoceros standing, side view | | /
+gorilla | горилла | горилла | a gorilla sitting | | /
+polarbear | белый медведь | хирси сафед | a polar bear standing on snow | | /
+seal | тюлень | тюлен | a seal lying on a rock | | /
+flamingo | фламинго | фламинго | a pink flamingo standing on one leg | | /
+ostrich | страус | шутурмурғ | an ostrich standing | | /
+peacock | павлин | товус | a peacock with open tail feathers | | /
+bat | летучая мышь | кӯршапарак | a bat hanging upside down | | /
+beaver | бобр | бобр | a beaver | | /
+mole | крот | кӯрмуш | a mole animal | | /
 #small
 bird | птичка | парранда | a small songbird on a branch | chirping_birds | чик-чирик / чик-чик
 sparrow | воробей | гунҷишк | a sparrow bird | chirping_birds | чик-чирик / чик-чик
@@ -112,6 +125,14 @@ raspberry | малина | тамашк | a few red raspberries | | /
 persimmon | хурма | хурмо | a persimmon fruit | | /
 fig | инжир | анҷир | a fig fruit | | /
 coconut | кокос | норгил | a coconut | | /
+blueberry | черника | черника | a handful of blueberries | | /
+blackberry | ежевика | марминҷон | a few blackberries | | /
+walnut | орех | чормағз | walnuts | | /
+almond | миндаль | бодом | almonds | | /
+pistachio | фисташки | писта | pistachios | | /
+raisins | изюм | мавиз | a handful of raisins | | /
+dates | финики | хурмои арабӣ | dates fruit | | /
+avocado | авокадо | авокадо | an avocado cut in half | | /
 #veg
 carrot | морковка | сабзӣ | an orange carrot | | /
 tomato | помидор | помидор | a red tomato | | /
@@ -128,6 +149,12 @@ garlic | чеснок | сир | a head of garlic | | /
 beet | свёкла | лаблабу | a red beetroot | | /
 mushroom | гриб | занбӯруғ | a mushroom | | /
 broccoli | брокколи | брокколи | broccoli | | /
+zucchini | кабачок | таррак | a green zucchini | | /
+radish | редиска | шалғамча | red radishes | | /
+lettuce | салат | коҳу | a head of green lettuce | | /
+beans | фасоль | лӯбиё | green beans | | /
+turnip | репка | шалғам | a white turnip | | /
+dill | укроп | шибит | a bunch of dill | | /
 #food
 bread | хлеб | нон | a round loaf of bread | | /
 lepyoshka | лепёшка | нон | a round flat bread non | | /
@@ -152,6 +179,17 @@ honey | мёд | асал | a jar of honey | | /
 chocolate | шоколад | шоколад | a chocolate bar | | /
 sausage | колбаса | ҳасиб | a sausage | | /
 pizza | пицца | питса | a pizza | | /
+butter | масло | равған | a piece of butter | | /
+jam | варенье | мураббо | a jar of strawberry jam | | /
+pancakes | блины | блин | a stack of pancakes | | /
+dumplings | пельмени | тушбера | a plate of dumplings | | /
+manti | манты | манту | steamed manti dumplings | | /
+kebab | шашлык | кабоб | kebab on skewers | | /
+sugar | сахар | шакар | sugar cubes | | /
+salt | соль | намак | a salt shaker | | /
+noodles | лапша | угро | a bowl of noodle soup | | /
+popcorn | попкорн | попкорн | a bowl of popcorn | | /
+compote | компот | компот | a glass of fruit compote | pouring_water | /
 #transport
 car | машина | мошин | a red car, side view | car_horn | би-би / бип-бип
 bus | автобус | автобус | a city bus, side view | car_horn | би-би / бип-бип
@@ -173,6 +211,12 @@ scooter | самокат | самокат | a kids kick scooter | | /
 tram | трамвай | трамвай | a tram, side view | train | /
 taxi | такси | такси | a yellow taxi car | car_horn | би-би / бип-бип
 stroller | коляска | аробача | a baby stroller | | /
+crane | подъёмный кран | кран | a construction crane | engine | /
+submarine | подводная лодка | киштии зериобӣ | a yellow submarine underwater | water_drops | /
+hotairballoon | воздушный шар | пуфаки ҳавоӣ | a colorful hot air balloon in the sky | wind | /
+garbagetruck | мусоровоз | мошини партовкаш | a garbage truck, side view | engine | /
+sled | санки | чана | a wooden sled in snow | | /
+bulldozer | бульдозер | бульдозер | a yellow bulldozer | engine | /
 #toys
 ball | мяч | тӯб | a colorful ball | | /
 doll | кукла | лӯхтак | a doll in a dress | | /
@@ -189,6 +233,15 @@ bucket | ведёрко | сатилча | a toy bucket and shovel | | /
 kite | воздушный змей | бодбодак | a colorful kite flying | wind | /
 robot | робот | робот | a toy robot | | /
 puzzle | пазл | пазл | jigsaw puzzle pieces | | /
+rattle | погремушка | шақшақа | a baby rattle toy | | /
+spintop | юла | чархак | a colorful spinning top toy | | /
+xylophone | ксилофон | ксилофон | a colorful toy xylophone | | дзинь / дзинг
+toytrain | паровозик | қаторача | a wooden toy train | train | ту-ту / ту-ту
+crayons | карандаши | қаламҳо | colored crayons | | /
+playdough | пластилин | пластилин | colorful play dough | | /
+tambourine | бубен | доира | a tambourine drum | | бум-бум / бум-бум
+pipe | дудочка | сурнай | a toy flute | | ду-ду / ду-ду
+guitar | гитара | гитара | an acoustic guitar | | /
 #clothes
 hat | шапка | кулоҳ | a knitted winter hat | | /
 jacket | куртка | куртка | a kids winter jacket | | /
@@ -206,6 +259,12 @@ slippers | тапочки | шиппак | a pair of slippers | | /
 pajamas | пижама | пижама | kids pajamas | | /
 glasses | очки | айнак | eyeglasses | | /
 umbrella | зонтик | чатр | an open umbrella | rain | кап-кап / чак-чак
+diaper | подгузник | памперс | a baby diaper | | /
+belt | ремень | камар | a leather belt | | /
+tubeteika | тюбетейка | тоқӣ | a traditional embroidered skullcap tubeteika | | /
+sandals | сандалии | сандал | a pair of kids sandals | | /
+shorts | шорты | шорт | kids shorts | | /
+coat | пальто | палто | a kids coat | | /
 #home
 cup | чашка | пиёла | a cup | | /
 spoon | ложка | қошуқ | a spoon | | /
@@ -235,6 +294,21 @@ tv | телевизор | телевизор | a television | | /
 kettle | чайник | чойник | a kettle | pouring_water | /
 pot | кастрюля | дег | a cooking pot | | /
 vacuum | пылесос | чангкашак | a vacuum cleaner | vacuum_cleaner | ж-ж-ж / в-в-в
+mirror | зеркало | оина | a round mirror | | /
+broom | веник | ҷорӯб | a broom | | /
+pail | ведро | сатил | a metal bucket | | /
+scissors | ножницы | қайчӣ | scissors | | /
+fridge | холодильник | яхдон | a refrigerator | | /
+stove | плита | плита | a kitchen stove | | /
+bowl | миска | коса | a ceramic bowl | | /
+glass | стакан | стакан | an empty drinking glass | | /
+carpet | ковёр | қолин | a colorful carpet | | /
+box | коробка | қуттӣ | a cardboard box | | /
+bag | сумка | халта | a bag | | /
+basket | корзинка | сабад | a wicker basket | | /
+candle | свеча | шамъ | a burning candle | | /
+hammer | молоток | болға | a hammer | door_wood_knock | тук-тук / тақ-тақ
+cradle | колыбель | гаҳвора | a wooden baby cradle | | /
 #body
 eyes | глазки | чашм | a toddler face, close-up of eyes | | /
 nose | носик | бинӣ | a smiling toddler face, close-up of the nose | sneezing | апчхи / апчхи
@@ -267,6 +341,12 @@ stone | камень | санг | a smooth stone | | /
 fire | огонь | оташ | a campfire | crackling_fire | /
 sand | песок | рег | a pile of sand | | /
 thunder | гроза | раъду барқ | a lightning storm | thunderstorm | бах / тарс
+forest | лес | ҷангал | a green forest | chirping_birds | /
+ice | лёд | ях | ice cubes | | /
+sunflower | подсолнух | офтобпараст | a sunflower | | /
+rose | роза | гули садбарг | a red rose | | /
+tulip | тюльпан | лола | a red tulip | | /
+puddle | лужа | кӯлмак | a puddle on the road after rain | rain | /
 #people
 mom | мама | оча | a smiling young mother | | /
 dad | папа | дада | a smiling young father | | /
@@ -277,6 +357,11 @@ girl | девочка | духтарча | a little girl smiling | laughing | /
 boy | мальчик | писарча | a little boy smiling | laughing | /
 doctor | доктор | духтур | a friendly doctor with stethoscope | | /
 cook | повар | ошпаз | a cook in a white chef hat | | /
+firefighter | пожарный | оташнишон | a firefighter in uniform | siren | /
+policeman | полицейский | милиса | a police officer | siren | /
+builder | строитель | бинокор | a builder in a hard hat | | /
+farmer | фермер | деҳқон | a farmer in a field | | /
+driver | водитель | ронанда | a bus driver | | /
 #actions
 a_catsleep | кошка спит | гурба мехобад | a cat sleeping curled up | snoring | /
 a_dogrun | собака бежит | саг медавад | a dog running on grass | dog | /
@@ -310,6 +395,32 @@ a_babywave | малыш машет | кӯдак даст меафшонад | a 
 a_kidsclap | дети хлопают | кӯдакон каф мезананд | children clapping hands | clapping | хлоп-хлоп / шап-шап
 a_boydig | мальчик копает | писарча мекобад | a little boy digging sand with a shovel | | /
 a_duckswim | утка плавает | мурғобӣ шино мекунад | a duck swimming on a pond | water_drops | кря-кря / ғоқ-ғоқ
+a_dogeat | собака ест | саг мехӯрад | a dog eating from a bowl | dog | ням-ням / ням-ням
+a_catdrink | кошка пьёт | гурба менӯшад | a cat drinking milk from a bowl | drinking_sipping | /
+a_boysleep | мальчик спит | писарча мехобад | a little boy sleeping in bed | snoring | /
+a_girlrun | девочка бежит | духтарча медавад | a little girl running in the park | footsteps | /
+a_babyeat | малыш ест | кӯдак мехӯрад | a toddler eating with a spoon | | ням-ням / ням-ням
+a_girlsleep | девочка спит | духтарча мехобад | a little girl sleeping | snoring | /
+a_boydrink | мальчик пьёт | писарча менӯшад | a little boy drinking juice | drinking_sipping | /
+a_dadsleep | папа спит | дада мехобад | a father sleeping on a sofa | snoring | /
+a_girljump | девочка прыгает | духтарча меҷаҳад | a little girl jumping on a trampoline | footsteps | прыг-скок / ҷаҳ-ҷаҳ
+a_boycry | мальчик плачет | писарча гиря мекунад | a little boy crying | crying_baby | /
+a_catplay | кошка играет | гурба бозӣ мекунад | a kitten playing with a ball of yarn | cat | /
+a_frogjump | лягушка прыгает | қурбоққа меҷаҳад | a frog jumping | frog | ква-ква / қур-қур
+a_dadrun | папа бежит | дада медавад | a father running | footsteps | /
+a_momsing | мама поёт | оча суруд мехонад | a mother singing to a baby | | ля-ля / ла-ла
+#places
+house | дом | хона | a small house with a garden | | /
+kindergarten | детский сад | кӯдакистон | a colorful kindergarten building | laughing | /
+shop | магазин | мағоза | a small grocery shop | | /
+playground | площадка | майдончаи бозӣ | a children's playground | laughing | /
+park | парк | боғ | a green park with trees | chirping_birds | /
+hospital | больница | беморхона | a hospital building | siren | /
+bazaar | базар | бозор | a fruit market bazaar | | /
+kitchen | кухня | ошхона | a cozy kitchen | | /
+bathroom | ванная | ҳаммом | a bathroom with a bathtub | water_drops | /
+zoo | зоопарк | боғи ҳайвонот | a zoo with animals | | /
+beach | пляж | соҳил | a sandy beach with sea | sea_waves | /
 #colors
 red | красный | сурх | a single glossy red ball | | /
 blue | синий | кабуд | a single glossy blue ball | | /

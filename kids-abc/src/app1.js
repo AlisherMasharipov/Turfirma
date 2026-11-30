@@ -25,7 +25,7 @@ const L = () => S.settings.lang;
 const DATA = window.__CARDS || {cats:[], cards:[]};
 const CARDS = DATA.cards, BYID = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const byCat = cat => CARDS.filter(c => c.cat === cat);
-const NOUN_CATS = ["farm","wild","small","fruits","veg","food","transport","toys","clothes","home","body","nature","people"];
+const NOUN_CATS = ["farm","wild","small","fruits","veg","food","transport","toys","clothes","home","body","nature","people","places"];
 const word = c => L() === "tj" ? c.tj : c.ru;
 const ono = c => L() === "tj" ? (c.ono_tj || c.ono_ru) : c.ono_ru;
 const catName = id => { const c = DATA.cats.find(x => x.id === id); return c ? (L() === "tj" ? c.tj : c.ru) : id; };

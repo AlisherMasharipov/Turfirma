@@ -9,7 +9,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
 from catalog import CATS, parse
 
-SIZE, Q = 416, 72
+SIZE, Q = 384, 70
 
 
 def main(src, out):
