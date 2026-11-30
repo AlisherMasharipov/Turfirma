@@ -218,13 +218,13 @@ garbagetruck | мусоровоз | мошини партовкаш | a garbage 
 sled | санки | чана | a wooden sled in snow | | /
 bulldozer | бульдозер | бульдозер | a yellow bulldozer | engine | /
 #toys
-ball | мяч | тӯб | a colorful ball | | /
+ball | мяч | тӯб | a red and yellow rubber play ball | | /
 doll | кукла | лӯхтак | a doll in a dress | | /
 teddy | мишка | хирсча | a brown teddy bear | | /
 blocks | кубики | кубикҳо | colorful wooden toy blocks | | /
 pyramid | пирамидка | пирамида | a colorful stacking ring toy | | /
 toycar | машинка | мошинча | a small toy car | | би-би / бип-бип
-balloon | шарик | пуфак | a red balloon | | /
+balloon | шарик | пуфак | one red party balloon on a string | | /
 drum | барабан | нақора | a toy drum | | бум-бум / бум-бум
 duckie | уточка | мурғобича | a yellow rubber duck | | кря-кря / ғоқ-ғоқ
 swing | качели | арғунчак | a playground swing | | /
@@ -232,15 +232,15 @@ slide | горка | лағжонак | a playground slide | | /
 bucket | ведёрко | сатилча | a toy bucket and shovel | | /
 kite | воздушный змей | бодбодак | a colorful kite flying | wind | /
 robot | робот | робот | a toy robot | | /
-puzzle | пазл | пазл | jigsaw puzzle pieces | | /
-rattle | погремушка | шақшақа | a baby rattle toy | | /
+puzzle | пазл | пазл | a children's wooden jigsaw puzzle with animal pictures | | /
+rattle | погремушка | шақшақа | a colorful plastic baby rattle toy with a handle | | /
 spintop | юла | чархак | a colorful spinning top toy | | /
 xylophone | ксилофон | ксилофон | a colorful toy xylophone | | дзинь / дзинг
 toytrain | паровозик | қаторача | a wooden toy train | train | ту-ту / ту-ту
-crayons | карандаши | қаламҳо | colored crayons | | /
+crayons | карандаши | қаламҳо | a box of colored crayons | | /
 playdough | пластилин | пластилин | colorful play dough | | /
 tambourine | бубен | доира | a tambourine drum | | бум-бум / бум-бум
-pipe | дудочка | сурнай | a toy flute | | ду-ду / ду-ду
+pipe | дудочка | сурнай | a wooden toy recorder flute | | ду-ду / ду-ду
 guitar | гитара | гитара | an acoustic guitar | | /
 #clothes
 hat | шапка | кулоҳ | a knitted winter hat | | /
