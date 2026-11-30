@@ -284,7 +284,7 @@ book | книга | китоб | a colorful children's picture book | | /
 bath | ванна | ванна | !a white bathtub full of foam bubbles in a bathroom | water_drops | /
 soap | мыло | собун | a bar of soap with bubbles | | /
 toothbrush | зубная щётка | чӯткаи дандон | a blue toothbrush with toothpaste | brushing_teeth | /
-comb | расчёска | шона | a pink plastic hair comb | | /
+comb | расчёска | шона | a pink hairbrush | | /
 towel | полотенце | дастмол | a folded blue towel | | /
 potty | горшок | тувак | a blue plastic baby potty chair | toilet_flush | /
 key | ключ | калид | a key | | /
@@ -321,7 +321,6 @@ teeth | зубки | дандон | a smiling child showing teeth | brushing_tee
 belly | животик | шикам | a baby belly | | /
 fingers | пальчики | ангуштон | a smiling child showing one hand with fingers spread out | | /
 head | голова | сар | a toddler head with hair | | /
-tongue | язык | забон | a happy toddler playfully sticking out the tongue | | /
 #nature
 sun | солнце | офтоб | the bright sun in a blue sky | | /
 moon | луна | моҳ | a full moon in the night sky | | /
@@ -368,7 +367,7 @@ a_dogrun | собака бежит | саг медавад | a dog running on gr
 a_boyeat | мальчик ест | писарча мехӯрад | a little boy eating with a spoon | | ням-ням / ням-ням
 a_girldrink | девочка пьёт | духтарча менӯшад | a little girl drinking water from a cup | drinking_sipping | /
 a_babysleep | малыш спит | кӯдак мехобад | a baby sleeping in a crib | snoring | /
-a_babycry | малыш плачет | кӯдак гиря мекунад | a sad baby crying with tears on the cheeks | crying_baby | а-а-а / инга-инга
+a_babycry | малыш плачет | кӯдак гиря мекунад | a toddler crying loudly with a sad frowning face and big tears | crying_baby | а-а-а / инга-инга
 a_girllaugh | девочка смеётся | духтарча механдад | a little girl laughing | laughing | ха-ха / ха-ха
 a_birdfly | птичка летит | парранда парвоз мекунад | a bird flying with open wings | chirping_birds | /
 a_fishswim | рыбка плавает | моҳӣ шино мекунад | a fish swimming underwater | water_drops | /
