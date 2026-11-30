@@ -6,7 +6,7 @@ ARTIFACT_OUT (same page without the <html>/<head> wrapper) for claude.ai artifac
 """
 import os, shutil, subprocess, sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("KIDS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = """<!doctype html>
 <html lang="ru">
 <head>
@@ -19,7 +19,7 @@ HEAD = """<!doctype html>
 
 
 def main(img_dir, snd_js, artifact_out):
-    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_assets.py"), img_dir, ROOT], check=True)
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_assets.py"), img_dir, ROOT], check=True)
     if os.path.abspath(snd_js) != os.path.join(ROOT, "snd.js"):
         shutil.copy(snd_js, os.path.join(ROOT, "snd.js"))
     page = open(os.path.join(ROOT, "src", "page.html"), encoding="utf8").read()

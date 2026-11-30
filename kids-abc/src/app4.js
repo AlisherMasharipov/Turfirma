@@ -4,6 +4,7 @@ function bubbles(ms){
   return new Promise(res => {
     const box = $("#bubbles"); box.hidden = false;
     let alive = true, popped = 0;
+    const scr = current;
     const end = () => { if (!alive) return; alive = false; endBubbles = null; clearInterval(iv); clearTimeout(tm); box.querySelectorAll(".bub").forEach(b => b.remove()); box.hidden = true; res(); };
     const spawn = () => {
       const b = document.createElement("button"), s = 70 + rnd(90);
@@ -14,7 +15,7 @@ function bubbles(ms){
       box.append(b);
     };
     for (let i = 0; i < 4; i++) setTimeout(spawn, i * 250);
-    const iv = setInterval(spawn, 650), tm = setTimeout(end, ms);
+    const iv = setInterval(() => { if (current !== scr || !$("#parentBox").hidden) end(); else spawn(); }, 650), tm = setTimeout(end, ms);
     $("#bubDone").onclick = end;
     endBubbles = end;
   });

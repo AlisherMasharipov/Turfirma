@@ -320,6 +320,7 @@ function shapeStep(target){
 /* ---------- plans: which steps make a round ---------- */
 const soundPool = () => CARDS.filter(c => ono(c) && c.cat !== "actions");
 const whosePool = () => { const seen = new Set(); return shuffle(CARDS.filter(c => hasSnd(c) && ["farm","wild","small","transport","home","nature","people"].includes(c.cat))).filter(c => !seen.has(c.snd) && seen.add(c.snd)); };
+const COUNTABLE = ["apple","pear","banana","orange","mandarin","strawberry","lemon","peach","apricot","plum","pomegranate","mango","avocado","coconut","walnut","tomato","carrot","cucumber","pumpkin","eggplant","pepper","potato","onion","mushroom","cabbage","ball","teddy","toycar","duckie","balloon","pyramid","doll","drum","robot","rattle","spintop","guitar","toytrain"];
 const sub = (arr, n) => shuffle(arr).slice(0, n);
 const avail = ids => ids.filter(id => byCat(id).length);
 const catsWith = f => [...new Set(CARDS.filter(f).map(c => c.cat))];
@@ -336,7 +337,7 @@ const PLANS = {
               findStep(c, pool, "text", (L() === "tj" ? "Кӣ " : "Кто ") + splitPhrase(word(c))[1] + "?") : actionStep(c)); } },
   pivot:{ cats:o => (o.cats = sub(avail(["fruits","food","toys","clothes","home"]), 2)), build:o => Array.from({length:len()}, (_, i) => pivotStep(i + rnd(5), o.cats)) },
   move:{ cats:o => { o.moves = sub(MOVES.filter(m => BYID[m[0]]), 4); return [...new Set(o.moves.map(m => BYID[m[0]].cat))]; }, build:o => o.moves.map(moveStep) },
-  count:{ cats:o => (o.cats = sub(avail(["fruits","toys","veg"]), 1)), build:o => { const lv = S.level.count, pool = nounPool(o.cats);
+  count:{ cats:o => (o.cats = sub(avail(["fruits","toys","veg"]), 1)), build:o => { const lv = S.level.count, pool = nounPool(o.cats).filter(c => COUNTABLE.includes(c.id));
             return pool.length ? Array.from({length:len()}, (_, i) => countStep(Math.max(1, Math.min(10, lv - 2 + (i % 3))), pick(pool))) : []; },
           finish:() => { S.level.count = Math.min(10, S.level.count + 1); } },
   halves:{ build:o => { const pool = nounPool(o.cats); return choose(pool, len()).map(c => halvesStep(c, pool)); } },

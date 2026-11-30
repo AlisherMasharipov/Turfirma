@@ -129,7 +129,7 @@ function dots(){
   R.steps.forEach((_, i) => { const e = document.createElement("i"); if (i < R.i) e.className = "on"; if (i === R.i) e.className = "now"; d.appendChild(e); });
 }
 async function startRound(type, opts = {}){
-  stopSound(); show("round");
+  stopSound(); if (endBubbles) endBubbles(); $("#prizeBox").hidden = true; show("round");
   stage().innerHTML = `<div class="loading">⏳</div>`; hint("");
   const plan = PLANS[type];
   await sndReady;
