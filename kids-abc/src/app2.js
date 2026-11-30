@@ -14,10 +14,12 @@ const ACTS = [
   {id:"match", sect:"play", ru:"Найди такую же", tj:"Ҳамин хелашро ёб", sub:"внимание", cover:"apple", go:() => openCats("match")},
   {id:"whose", sect:"play", ru:"Чей голос?", tj:"Ин овози кист?", sub:"слушаем", cover:"dog", go:() => startRound("whose")},
   {id:"show", sect:"play", ru:"Покажи, где…", tj:"Нишон деҳ…", sub:"взрослый называет", cover:"teddy", go:() => openCats("show")},
+  {id:"halves", sect:"play", ru:"Половинки", tj:"Нимаҳо", sub:"собери картинку", cover:"pear", go:() => openCats("halves")},
   {id:"move", sect:"play", ru:"Двигайся!", tj:"Ҳаракат кун!", sub:"разминка", cover:"a_boyjump", go:() => startRound("move")},
   {id:"count", sect:"learn", ru:"Считаем", tj:"Ҳисоб мекунем", sub:"1, 2, 3…", cover:"strawberry", go:() => startRound("count")},
   {id:"colors", sect:"learn", ru:"Цвета", tj:"Рангҳо", sub:"красный, синий…", cover:"red", go:() => startRound("colors")},
   {id:"size", sect:"learn", ru:"Большой и маленький", tj:"Калон ва хурд", sub:"сравниваем", cover:"teddy", go:() => startRound("size")},
+  {id:"shapes", sect:"learn", ru:"Формы", tj:"Шаклҳо", sub:"круг, квадрат…", cover:"", icon:"🔷", go:() => startRound("shapes")},
   {id:"letters", sect:"learn", ru:"Буквы", tj:"Ҳарфҳо", sub:"буква и картинка", cover:"banana", go:() => startRound("letters")},
   {id:"bubbles", sect:"learn", ru:"Пузыри", tj:"Ҳубобҳо", sub:"спокойная пауза", cover:"", icon:"🫧", go:() => bubbles(25000).then(goHome)},
 ];

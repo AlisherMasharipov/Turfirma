@@ -115,6 +115,12 @@ h1.title{margin:0;font-size:clamp(22px,5vmin,34px);font-weight:900;text-align:ce
 .go-pop{animation:pop .6s}
 @keyframes pop{40%{transform:scale(1.07)}}
 
+/* halves puzzle */
+.pz{display:flex;width:min(100%,44vh,420px);aspect-ratio:1;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);flex:none;background:#fff}
+.pz>div{flex:1;background-size:200% 100%;background-repeat:no-repeat}
+.pz .l{background-position:left center}.pz .r{background-position:right center}
+.pz .empty{background:repeating-linear-gradient(45deg,#eef2f6 0 12px,#e2e8ef 12px 24px);box-shadow:inset 4px 0 0 #c9d1db}
+.halfopt>div{width:50%;height:100%;background-size:200% 100%;background-position:right center;background-repeat:no-repeat;border-radius:10px}
 /* count */
 .objs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:min(100%,760px)}
 .obj{width:clamp(78px,20vmin,150px);aspect-ratio:1;border-radius:22px;overflow:hidden;position:relative;background:#fff;box-shadow:0 5px 0 rgba(38,50,74,.1);transition:transform .2s}

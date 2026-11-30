@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from catalog import CATS, parse
 
 SIZE, Q = 384, 70
-COVER_IDS = ["cat", "cow", "a_catsleep", "ball", "apple", "dog", "teddy", "a_boyjump", "strawberry", "red", "banana"]
+COVER_IDS = ["cat", "cow", "a_catsleep", "ball", "apple", "dog", "teddy", "a_boyjump", "strawberry", "red", "banana", "pear"]
 
 
 def main(src, out):

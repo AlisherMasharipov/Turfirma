@@ -254,6 +254,69 @@ function letterStep(ch, c){
   };
 }
 
+function halvesStep(c, pool){
+  return ({ok, tok}) => {
+    const st = stage(), src = imgSrc(c, 0);
+    const pz = el(`<div class="pz"><div class="l"></div><div class="r empty"></div></div>`);
+    pz.querySelector(".l").style.backgroundImage = `url(${src})`;
+    const others = shuffle(pool.filter(x => x.id !== c.id && x.cat === c.cat)).slice(0, Math.max(1, Math.min(2, S.level.find - 1)));
+    const opts = shuffle([c, ...others]);
+    const grid = el(`<div class="opts n${opts.length}"></div>`);
+    st.append(pz, grid);
+    let tries = 0, done = false;
+    opts.forEach(o => {
+      const b = el(`<button class="opt halfopt" aria-label="${esc(word(o))}"><div></div></button>`);
+      b.firstElementChild.style.backgroundImage = `url(${imgSrc(o, 0)})`;
+      b.onclick = async () => {
+        if (done) return;
+        if (o.id === c.id) {
+          done = true; const r = pz.querySelector(".r"); r.classList.remove("empty"); r.style.backgroundImage = `url(${src})`;
+          b.classList.add("yes"); sfx.yes(); confetti("⭐"); animate(pz, "go-pop"); P(c.id).seen++; save();
+          st.append(el(`<div class="word">${esc(word(c))}</div>`)); voiceCard(c);
+          hint(`Получилось! Назовите: ${q(word(c))}. Проведите пальчиком по целой картинке.`);
+          st.append(nextBtn(ok, 600));
+        } else { sfx.no(); b.classList.add("no"); if (++tries >= 2) [...grid.children].forEach(x => { if (x.getAttribute("aria-label") === word(c)) x.classList.add("glow"); }); }
+      };
+      grid.append(b);
+    });
+    hint("Картинка разрезана пополам. Спросите: «Где вторая половинка?» Ребёнок выбирает кусочек справа.");
+  };
+}
+
+const SHAPES = [
+  ["circle", "круг", "доира", '<circle cx="50" cy="50" r="40"/>'],
+  ["square", "квадрат", "мураббаъ", '<rect x="12" y="12" width="76" height="76" rx="4"/>'],
+  ["triangle", "треугольник", "секунҷа", '<polygon points="50,8 92,88 8,88"/>'],
+  ["star", "звезда", "ситора", '<polygon points="50,6 61,38 95,38 67,58 78,91 50,71 22,91 33,58 5,38 39,38"/>'],
+  ["heart", "сердечко", "дил", '<path d="M50 88 C10 60 4 34 22 20 C36 9 48 18 50 28 C52 18 64 9 78 20 C96 34 90 60 50 88Z"/>'],
+  ["oval", "овал", "байзашакл", '<ellipse cx="50" cy="50" rx="42" ry="28"/>'],
+];
+const SHAPE_COLORS = ["#ff6f5b", "#2f95e6", "#3fb56f", "#ffc845", "#7d68e8", "#f0508a"];
+function shapeStep(target){
+  return ({ok, tok}) => {
+    const st = stage(), name = s => L() === "tj" ? s[2] : s[1];
+    const n = Math.max(2, Math.min(S.level.find, S.settings.maxOpts));
+    const opts = shuffle([target, ...sub(SHAPES.filter(s => s !== target), n - 1)]);
+    const text = t().where(name(target));
+    const cue = el(`<div class="cue"><div class="tx">${esc(text)}</div><button class="ibtn" aria-label="Повторить">🔊</button></div>`);
+    const grid = el(`<div class="opts n${opts.length}"></div>`);
+    st.append(cue, grid); cue.querySelector(".ibtn").onclick = () => speak(text); R.replay = () => speak(text);
+    let done = false, tries = 0;
+    const colors = shuffle(SHAPE_COLORS);
+    opts.forEach((o, i) => {
+      const b = el(`<button class="opt" aria-label="${esc(name(o))}"><svg viewBox="0 0 100 100" width="80%" height="80%" fill="${colors[i]}">${o[3]}</svg></button>`);
+      b.onclick = async () => {
+        if (done) return;
+        if (o === target) { done = true; b.classList.add("yes"); sfx.yes(); confetti("⭐"); await wait(900); if (alive(tok)) ok(); }
+        else { sfx.no(); b.classList.add("no"); if (++tries >= 2) [...grid.children].forEach(x => { if (x.getAttribute("aria-label") === name(target)) x.classList.add("glow"); }); }
+      };
+      grid.append(b);
+    });
+    speak(text);
+    hint(`Прочитайте: ${q(text)}. Обведите фигуру пальчиком и найдите такую же дома: круглая тарелка, квадратная коробка.`);
+  };
+}
+
 /* ---------- plans: which steps make a round ---------- */
 const soundPool = () => CARDS.filter(c => ono(c) && c.cat !== "actions");
 const whosePool = () => { const seen = new Set(); return shuffle(CARDS.filter(c => hasSnd(c) && ["farm","wild","small","transport","home","nature","people"].includes(c.cat))).filter(c => !seen.has(c.snd) && seen.add(c.snd)); };
@@ -276,6 +339,8 @@ const PLANS = {
   count:{ cats:o => (o.cats = sub(avail(["fruits","toys","veg"]), 1)), build:o => { const lv = S.level.count, pool = nounPool(o.cats);
             return pool.length ? Array.from({length:len()}, (_, i) => countStep(Math.max(1, Math.min(10, lv - 2 + (i % 3))), pick(pool))) : []; },
           finish:() => { S.level.count = Math.min(10, S.level.count + 1); } },
+  halves:{ build:o => { const pool = nounPool(o.cats); return choose(pool, len()).map(c => halvesStep(c, pool)); } },
+  shapes:{ cats:() => [], build:() => Array.from({length:len()}, () => shapeStep(pick(SHAPES))) },
   colors:{ cats:() => ["colors"], build:() => { const pool = byCat("colors"); return choose(pool, len()).map(c => findStep(c, pool, "text", t().where(word(c)))); } },
   size:{ cats:o => (o.cats = sub(avail(["toys","farm","fruits"]), 1)), build:o => choose(nounPool(o.cats), len()).map(c => sizeStep(c, Math.random() < .5)) },
   letters:{ cats:o => { const a = ABC[L()], s = (S.level.letter || 0) % a.length; o.letters = Array.from({length:len()}, (_, i) => a[(s + i) % a.length]);
