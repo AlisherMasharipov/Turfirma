@@ -110,10 +110,10 @@ const PIVOTS = {
   tj:[ ["Деҳ", w => `${w}ро деҳ`], ["Боз", w => `Боз ${w}`], ["Ана", w => `Ана ${w}`], ["Мехоҳам", w => `${w} мехоҳам`], ["Хайр", w => `Хайр, ${w}`] ]
 };
 const acc = w => /а$/.test(w) ? w.slice(0, -1) + "у" : /я$/.test(w) ? w.slice(0, -1) + "ю" : w;
-function pivotStep(i){
+function pivotStep(i, cats){
   return ({ok, tok}) => {
     const st = stage(), [pv, make] = PIVOTS[L()][i % 5];
-    const pool = nounPool(["fruits","food","toys","clothes","home"]).filter(c => !word(c).includes(" "));
+    const pool = nounPool(cats).filter(c => !word(c).includes(" "));
     const opts = choose(pool, 3);
     const strip = el(`<div class="strip"><div class="chip lit">${esc(pv)}</div><div class="slot">❔</div></div>`);
     const phrase = el(`<div class="word" style="min-height:1.2em"></div>`);
@@ -257,22 +257,27 @@ function letterStep(ch, c){
 /* ---------- plans: which steps make a round ---------- */
 const soundPool = () => CARDS.filter(c => ono(c) && c.cat !== "actions");
 const whosePool = () => { const seen = new Set(); return shuffle(CARDS.filter(c => hasSnd(c) && ["farm","wild","small","transport","home","nature","people"].includes(c.cat))).filter(c => !seen.has(c.snd) && seen.add(c.snd)); };
+const sub = (arr, n) => shuffle(arr).slice(0, n);
+const avail = ids => ids.filter(id => byCat(id).length);
+const catsWith = f => [...new Set(CARDS.filter(f).map(c => c.cat))];
 const PLANS = {
   words:{ build:o => choose(nounPool(o.cats), len()).map(c => c.cat === "actions" ? actionStep(c) : learnStep(c)) },
   match:{ build:o => { const pool = nounPool(o.cats); return choose(pool, len()).map(c => findStep(c, pool, "match")); } },
-  show:{ build:o => { const pool = nounPool(o.cats).filter(c => S.prog[c.id]?.seen); const p = pool.length >= 4 ? pool : nounPool(o.cats);
+  show:{ build:o => { const all = nounPool(o.cats), seen = all.filter(c => S.prog[c.id]?.seen), p = seen.length >= 4 ? seen : all;
                       return choose(p, len()).map(c => findStep(c, p, "text", t().where(word(c)))); } },
-  sounds:{ cats:() => [...new Set(soundPool().map(c => c.cat))], build:() => choose(soundPool(), len()).map(soundStep) },
-  whose:{ cats:() => ["farm","wild","small","transport","home","nature","people"], build:() => { const pool = whosePool(); return choose(pool, len()).map(c => findStep(c, pool, "sound")); } },
+  sounds:{ cats:o => (o.cats = sub(catsWith(c => ono(c) && c.cat !== "actions"), 3)),
+           build:o => choose(soundPool().filter(c => o.cats.includes(c.cat)), len()).map(soundStep) },
+  whose:{ cats:o => (o.cats = ["farm", ...sub(catsWith(c => hasSnd(c) && !["farm","actions","food","toys","clothes","colors","veg","fruits"].includes(c.cat)), 2)]),
+          build:o => { const pool = whosePool().filter(c => o.cats.includes(c.cat)); return choose(pool, len()).map(c => findStep(c, pool, "sound")); } },
   actions:{ cats:() => ["actions"], build:() => { const pool = byCat("actions"); return choose(pool, len()).map((c, i) => i % 2 && S.level.find >= 2 ?
               findStep(c, pool, "text", (L() === "tj" ? "Кӣ " : "Кто ") + splitPhrase(word(c))[1] + "?") : actionStep(c)); } },
-  pivot:{ cats:() => ["fruits","food","toys","clothes","home"], build:() => Array.from({length:len()}, (_, i) => pivotStep(i + rnd(5))) },
-  move:{ cats:() => [...new Set(MOVES.map(m => BYID[m[0]]).filter(Boolean).map(c => c.cat))], build:() => shuffle(MOVES.filter(m => BYID[m[0]])).slice(0, 4).map(moveStep) },
-  count:{ cats:() => ["fruits","toys"], build:() => { const lv = S.level.count, pool = nounPool(["fruits","toys"]);
-            return Array.from({length:len()}, (_, i) => countStep(Math.max(1, Math.min(10, lv - 2 + (i % 3))), pick(pool))); },
+  pivot:{ cats:o => (o.cats = sub(avail(["fruits","food","toys","clothes","home"]), 2)), build:o => Array.from({length:len()}, (_, i) => pivotStep(i + rnd(5), o.cats)) },
+  move:{ cats:o => { o.moves = sub(MOVES.filter(m => BYID[m[0]]), 4); return [...new Set(o.moves.map(m => BYID[m[0]].cat))]; }, build:o => o.moves.map(moveStep) },
+  count:{ cats:o => (o.cats = sub(avail(["fruits","toys","veg"]), 1)), build:o => { const lv = S.level.count, pool = nounPool(o.cats);
+            return pool.length ? Array.from({length:len()}, (_, i) => countStep(Math.max(1, Math.min(10, lv - 2 + (i % 3))), pick(pool))) : []; },
           finish:() => { S.level.count = Math.min(10, S.level.count + 1); } },
   colors:{ cats:() => ["colors"], build:() => { const pool = byCat("colors"); return choose(pool, len()).map(c => findStep(c, pool, "text", t().where(word(c)))); } },
-  size:{ cats:() => ["toys","farm","fruits"], build:() => choose(nounPool(["toys","farm","fruits"]), len()).map(c => sizeStep(c, Math.random() < .5)) },
+  size:{ cats:o => (o.cats = sub(avail(["toys","farm","fruits"]), 1)), build:o => choose(nounPool(o.cats), len()).map(c => sizeStep(c, Math.random() < .5)) },
   letters:{ cats:o => { const a = ABC[L()], s = (S.level.letter || 0) % a.length; o.letters = Array.from({length:len()}, (_, i) => a[(s + i) % a.length]);
                         o.lc = o.letters.map(cardForLetter); return [...new Set(o.lc.filter(Boolean).map(c => c.cat))]; },
             build:o => o.letters.map((ch, i) => letterStep(ch, o.lc[i])),

@@ -24,6 +24,8 @@ def main(img_dir, snd_js, artifact_out):
         shutil.copy(snd_js, os.path.join(ROOT, "snd.js"))
     page = open(os.path.join(ROOT, "src", "page.html"), encoding="utf8").read()
     cards = open(os.path.join(ROOT, "cards.js"), encoding="utf8").read().replace("</", "<\\/")
+    cards += open(os.path.join(ROOT, "covers.js"), encoding="utf8").read()
+    os.remove(os.path.join(ROOT, "covers.js"))
     js = "\n".join(open(os.path.join(ROOT, "src", f"app{i}.js"), encoding="utf8").read() for i in range(1, 5))
     body = f"{page}\n<script>\n{cards}</script>\n<script>\n(() => {{\n{js}\n}})();\n</script>\n"
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf8").write(HEAD + body + "</html>\n")

@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from catalog import CATS, parse
 
 SIZE, Q = 384, 70
+COVER_IDS = ["cat", "cow", "a_catsleep", "ball", "apple", "dog", "teddy", "a_boyjump", "strawberry", "red", "banana"]
 
 
 def main(src, out):
@@ -36,6 +37,19 @@ def main(src, out):
     with open(os.path.join(out, "cards.js"), "w") as f:
         f.write("window.__CARDS=")
         json.dump(meta, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(";\n")
+    # small cover thumbnails for home / category tiles, inlined into the page
+    covers = {}
+    want = COVER_IDS + [next(c["id"] for c in cards if c["cat"] == cat and c["id"] in have.get(cat, {})) for cat in have]
+    for cid in dict.fromkeys(want):
+        p = os.path.join(src, f"{cid}_0.png")
+        if os.path.exists(p):
+            im = Image.open(p).convert("RGB").resize((200, 200), Image.LANCZOS)
+            b = io.BytesIO(); im.save(b, "WEBP", quality=62, method=6)
+            covers[cid] = base64.b64encode(b.getvalue()).decode()
+    with open(os.path.join(out, "covers.js"), "w") as f:
+        f.write("window.__COVERS=")
+        json.dump(covers, f, separators=(",", ":"))
         f.write(";\n")
     for cat, d in have.items():
         with open(os.path.join(out, f"img-{cat}.js"), "w") as f:

@@ -52,7 +52,8 @@ $("#playBtn").onclick = () => {
 /* ---------- home ---------- */
 function tileHTML(cardId, name, sub, badge, icon){
   const c = BYID[cardId];
-  const ph = c && imgs(c).length ? imgTag(c, 0) : `<span>${icon || "🖼️"}</span>`;
+  const cov = (window.__COVERS || {})[cardId];
+  const ph = cov ? `<img alt="" src="data:image/webp;base64,${cov}" draggable="false">` : c && imgs(c).length ? imgTag(c, 0) : `<span>${icon || "🖼️"}</span>`;
   return `<div class="ph">${ph}</div><div class="nm">${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ""}</div>${badge ? `<span class="badge">${badge}</span>` : ""}`;
 }
 async function goHome(){
@@ -71,8 +72,6 @@ async function goHome(){
     }
   };
   draw();
-  const need = ACTS.map(a => BYID[a.cover]).filter(Boolean).map(c => c.cat);
-  if (need.some(cat => !IMG[cat])) { await loadCats(need); if (current === "home") draw(); }
 }
 $("#catsBack").onclick = () => { sfx.tap(); goHome(); };
 $("#roundHome").onclick = () => { sfx.tap(); R = null; goHome(); };
@@ -88,7 +87,7 @@ async function openCats(mode){
     box.innerHTML = "";
     const mixed = document.createElement("button"); mixed.className = "tile";
     mixed.innerHTML = tileHTML("", L() === "tj" ? "Ҳама" : "Всё вперемешку", "", "", "🎲");
-    mixed.onclick = () => { sfx.tap(); startRound(mode, {cats}); };
+    mixed.onclick = () => { sfx.tap(); startRound(mode, {cats:shuffle(cats).slice(0, 3)}); };
     box.appendChild(mixed);
     for (const id of cats) {
       const list = byCat(id), known = list.filter(c => (S.prog[c.id]?.box || 0) >= 2).length;
@@ -99,7 +98,6 @@ async function openCats(mode){
     }
   };
   draw();
-  loadCats(cats).then(() => { if (current === "cats") draw(); });
 }
 
 /* ---------- picking cards (spaced repetition, light) ---------- */
