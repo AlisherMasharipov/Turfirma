@@ -403,12 +403,73 @@ function pickVoice(){
 }
 const TR = {Ғ:"Г",ғ:"г",Қ:"К",қ:"к",Ӣ:"И",ӣ:"и",Ӯ:"У",ӯ:"у",Ҳ:"Х",ҳ:"х",Ҷ:"Дж",ҷ:"дж"};
 const translit = t => t.replace(/[ҒғҚқӢӣӮӯҲҳҶҷ]/g, c => TR[c]);
-function stopAll(){ speakTok++; if (hasSynth) try { speechSynthesis.cancel(); } catch(e){} if (curAudio) { curAudio.pause(); curAudio = null; } }
+let curSrc = null;
+function stopAll(){
+  speakTok++;
+  if (hasSynth) try { speechSynthesis.cancel(); } catch(e){}
+  if (curAudio) { curAudio.pause(); curAudio = null; }
+  if (curSrc) { try { curSrc.onended = null; curSrc.stop(); } catch(e){} curSrc = null; }
+}
 
-function say(parts){
+/* Recorded voice clips: audio-ru.js / audio-tj.js beside this page hold every phrase
+   the game says, voiced by a neural voice with hand-checked stress. Browser speech is
+   only the fallback when a clip is missing. */
+const CLIPS = {}, clipLoading = {}, bufCache = new Map();
+function clipFile(lang){ return `audio-${lang}.js`; }
+function loadClips(lang){
+  if (CLIPS[lang] || clipLoading[lang]) return clipLoading[lang];
+  clipLoading[lang] = (async () => {
+    try {
+      if (location.protocol === "file:") throw 0;
+      const r = await fetch(clipFile(lang));
+      if (!r.ok) throw 0;
+      const txt = await r.text();
+      CLIPS[lang] = JSON.parse(txt.slice(txt.indexOf('{"'), txt.lastIndexOf("}") + 1));
+    } catch(e) {
+      // file:// pages cannot fetch — load the same file as a script instead
+      await new Promise(res => { const sc = document.createElement("script"); sc.src = clipFile(lang); sc.onload = sc.onerror = res; document.head.appendChild(sc); });
+      if (window.__AUDIO && window.__AUDIO[lang]) CLIPS[lang] = window.__AUDIO[lang];
+    }
+    if (!CLIPS[lang]) delete clipLoading[lang];
+  })();
+  return clipLoading[lang];
+}
+async function clipBuffer(lang, text){
+  const b64 = CLIPS[lang] && CLIPS[lang][text];
+  const a = ac();
+  if (!b64 || !a) return null;
+  const k = lang + "|" + text;
+  if (bufCache.has(k)) return bufCache.get(k);
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const buf = await new Promise((res, rej) => a.decodeAudioData(bin.buffer, res, rej));
+  bufCache.set(k, buf);
+  return buf;
+}
+function playBuffer(buf){
+  return new Promise(res => {
+    const a = ac(), src = a.createBufferSource();
+    src.buffer = buf; src.connect(a.destination);
+    src.onended = () => { if (curSrc === src) curSrc = null; res(); };
+    curSrc = src; src.start();
+  });
+}
+
+async function say(parts){
   if (typeof parts === "string") parts = [parts];
   stopAll();
-  const tok = speakTok;
+  const tok = speakTok, lang = S.settings.lang;
+  if (clipLoading[lang]) await Promise.race([clipLoading[lang], wait(1500)]);
+  for (const p of parts) {
+    if (tok !== speakTok) return;
+    let buf = null;
+    try { buf = await clipBuffer(lang, p); } catch(e){}
+    if (tok !== speakTok) return;
+    if (buf) { await playBuffer(buf); if (tok === speakTok) await wait(140); }
+    else await synthSay([p], tok);
+  }
+}
+
+function synthSay(parts, tok){
   if (!hasSynth) {
     if (ttsCap) return ttsCap.speak(parts.join(" "), {rate: Math.max(.7, S.settings.rate)}).catch(() => {});
     return Promise.resolve();
@@ -452,6 +513,25 @@ async function startRec(){
   return { stop(){ if (mr.state !== "inactive") mr.stop(); return stopped; } };
 }
 
+// Every phrase the game can say, per language (used to build the voice files)
+window.__allPhrases = lang => {
+  const keep = S.settings.lang, keepTopic = topic; S.settings.lang = lang;
+  const t = T(), out = new Set([t.hello, t.stickerSay, t.restSay, ...t.praise]);
+  for (const tp of ["letters","fruits","numbers","verbs"]) {
+    topic = tp;
+    for (const it of items(tp, lang)) {
+      out.add(it.word + "!"); out.add(question(it));
+      if (tp === "letters") out.add(it.name + ".");
+      if (tp === "numbers") out.add(it.word);
+      else out.add(t.repeat(it.verb || it.word));
+      out.add(tp === "verbs" ? it.word + "." : t.wrong(it.word));
+    }
+  }
+  S.settings.lang = keep; topic = keepTopic;
+  return [...out];
+};
+loadClips(S.settings.lang);
+
 /* ---------------- Navigation ---------------- */
 const screens = ["start","home","topic","rest"];
 let current = "start";
@@ -463,7 +543,7 @@ function renderLangButtons(el, after){
   [["ru","🇷🇺 Русский"],["tj","🇹🇯 Тоҷикӣ"]].forEach(([k,label]) => {
     const b = document.createElement("button");
     b.className = "lang"; b.textContent = label; b.setAttribute("aria-pressed", S.settings.lang === k);
-    b.onclick = () => { S.settings.lang = k; save(); sfx.pop(); renderLangButtons(el, after); after && after(); };
+    b.onclick = () => { S.settings.lang = k; save(); loadClips(k); sfx.pop(); renderLangButtons(el, after); after && after(); };
     el.appendChild(b);
   });
 }
@@ -786,7 +866,8 @@ function openParent(){
   stopAll();
   const s = S.settings;
   const {v, native} = pickVoice();
-  const voiceName = v ? `${v.name} (${v.lang})` : (hasSynth ? "голос по умолчанию" : "нет голоса в этом браузере");
+  const recorded = !!CLIPS[s.lang];
+  const voiceName = recorded ? (s.lang === "tj" ? "записанный таджикский голос (нейросеть MMS)" : "записанный голос (нейросеть, ударения расставлены вручную)") : v ? `${v.name} (${v.lang})` : (hasSynth ? "голос по умолчанию" : "нет голоса в этом браузере");
   const tjVoice = voices.some(x => /^tg/i.test(x.lang));
   const progRows = ["letters","fruits","numbers","verbs"].map(k => {
     const total = items(k).length, m = mastered(k), p = prog(k);
@@ -801,7 +882,7 @@ function openParent(){
     <div class="row"><label>Скорость речи</label><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${s.rate}"></div>
     <div class="row"><label>Просить повторить слово</label>${seg("repeat", [["true","Да"],["false","Нет"]], s.repeat)}</div>
     <div class="row"><button class="btn ghost" id="testVoice">🔊 Проверить голос</button><span style="font-size:14px;color:var(--soft)">${voiceName}</span></div>
-    ${s.lang === "tj" && !tjVoice ? `<p class="note">В этом браузере нет таджикского голоса, поэтому слова читает русский голос (ғ, қ, ҳ, ҷ звучат неточно). Лучше всего записать свой голос — кнопка ⏺️ на карточках.</p>` : ""}
+    ${s.lang === "tj" && !tjVoice && !recorded ? `<p class="note">В этом браузере нет таджикского голоса, поэтому слова читает русский голос (ғ, қ, ҳ, ҷ звучат неточно). Лучше всего записать свой голос — кнопка ⏺️ на карточках.</p>` : ""}
     <div class="row"><label>Запись своего голоса на карточки</label>${micOk ? seg("rec", [["true","Вкл"],["false","Выкл"]], s.rec) : `<span style="font-size:14px;color:var(--soft)">недоступно здесь</span>`}</div>
     ${micOk ? `<p>Включите, откройте карточку и нажмите ⏺️ — скажите, например, «Ҷ — ҷӯҷа», затем ⏹️. Ваша запись будет звучать вместо компьютерного голоса. Хранится только на этом устройстве.</p>` : `<p>Микрофон здесь недоступен. Запись голоса работает, если открыть игру как обычный сайт (файл kids-abc/index.html из репозитория).</p>`}
     <h3>Игра «Найди»</h3>
@@ -816,11 +897,11 @@ function openParent(){
   $("#parentBox").hidden = false;
   $("#sheet").querySelectorAll("[data-seg]").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => {
     const k = g.dataset.seg, raw = b.dataset.v;
-    S.settings[k] = raw === "true" ? true : raw === "false" ? false : isNaN(+raw) ? raw : +raw;
+    S.settings[k] = raw === "true" ? true : raw === "false" ? false : isNaN(+raw) ? raw : +raw; if (k === "lang") loadClips(raw);
     save(); openParent();
   }));
   $("#rate").oninput = e => { S.settings.rate = +e.target.value; save(); };
-  $("#testVoice").onclick = () => say(S.settings.lang === "tj" ? ["Ҷ.", "Ҷӯҷа!", "Офарин!"] : ["Бэ.", "Банан!", "Молодец!"]);
+  $("#testVoice").onclick = () => { const it = items("letters")[1]; say([it.name + ".", it.word + "!", T().praise[0]]); };
   $("#resetBtn").onclick = () => {
     $("#resetWrap").innerHTML = `<button class="btn warn" id="resetYes">Да, сбросить</button> <button class="btn ghost" id="resetNo">Нет</button>`;
     $("#resetYes").onclick = () => { S.prog = {}; S.stars = 0; S.stickers = []; save(); openParent(); };
