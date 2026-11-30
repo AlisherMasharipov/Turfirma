@@ -314,19 +314,19 @@ eyes | глазки | чашм | a toddler face, close-up of eyes | | /
 nose | носик | бинӣ | a smiling toddler face, close-up of the nose | sneezing | апчхи / апчхи
 mouth | ротик | даҳон | a smiling toddler with open mouth | | /
 ears | ушки | гӯш | a toddler ear, side view | | /
-hands | ручки | даст | two small child hands, palms up | clapping | /
+hands | ручки | даст | a smiling toddler raising both hands up, waving | clapping | /
 feet | ножки | пой | two small child feet | footsteps | топ-топ / топ-топ
 hair | волосы | мӯй | a little girl with long hair, view from behind | | /
 teeth | зубки | дандон | a smiling child showing teeth | brushing_teeth | /
 belly | животик | шикам | a baby belly | | /
-fingers | пальчики | ангуштон | a child's hand with spread fingers | | /
+fingers | пальчики | ангуштон | a smiling child showing one hand with fingers spread out | | /
 head | голова | сар | a toddler head with hair | | /
-tongue | язык | забон | a toddler sticking out tongue | | /
+tongue | язык | забон | a happy toddler playfully sticking out the tongue | | /
 #nature
 sun | солнце | офтоб | the bright sun in a blue sky | | /
 moon | луна | моҳ | a full moon in the night sky | | /
-star | звёзды | ситора | stars in the night sky | | /
-rain | дождь | борон | rain drops falling | rain | кап-кап / чак-чак
+star | звёзды | ситора | a starry night sky with bright stars over a small house | | /
+rain | дождь | борон | a rainy day, rain falling on a colorful umbrella | rain | кап-кап / чак-чак
 snow | снег | барф | snow falling on trees | wind | /
 cloud | облако | абр | a white cloud in a blue sky | wind | /
 tree | дерево | дарахт | a big green tree | wind | /
@@ -337,16 +337,16 @@ sea | море | баҳр | the sea with waves | sea_waves | ш-ш-ш / ш-ш-ш
 river | речка | дарё | a river in a forest | water_drops | /
 rainbow | радуга | рангинкамон | a rainbow in the sky | | /
 leaf | листик | барг | a green leaf | | /
-stone | камень | санг | a smooth stone | | /
+stone | камень | санг | one smooth round grey stone lying on green grass | | /
 fire | огонь | оташ | a campfire | crackling_fire | /
 sand | песок | рег | a pile of sand | | /
 thunder | гроза | раъду барқ | a lightning storm | thunderstorm | бах / тарс
 forest | лес | ҷангал | a green forest | chirping_birds | /
-ice | лёд | ях | ice cubes | | /
+ice | лёд | ях | ice cubes in a glass of water | | /
 sunflower | подсолнух | офтобпараст | a sunflower | | /
 rose | роза | гули садбарг | a red rose | | /
 tulip | тюльпан | лола | a red tulip | | /
-puddle | лужа | кӯлмак | a puddle on the road after rain | rain | /
+puddle | лужа | кӯлмак | a child in yellow rubber boots jumping in a puddle | rain | /
 #people
 mom | мама | оча | a smiling young mother | | /
 dad | папа | дада | a smiling young father | | /
