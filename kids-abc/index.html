@@ -409,6 +409,7 @@ function stopAll(){
   if (hasSynth) try { speechSynthesis.cancel(); } catch(e){}
   if (curAudio) { curAudio.pause(); curAudio = null; }
   if (curSrc) { try { curSrc.onended = null; curSrc.stop(); } catch(e){} curSrc = null; }
+  try { if (typeof player !== "undefined") { player.onended && player.onended(); player.pause(); } } catch(e){}
 }
 
 /* Recorded voice clips: audio-ru.js / audio-tj.js beside this page hold every phrase
@@ -434,23 +435,32 @@ function loadClips(lang){
   })();
   return clipLoading[lang];
 }
-async function clipBuffer(lang, text){
-  const b64 = CLIPS[lang] && CLIPS[lang][text];
-  const a = ac();
-  if (!b64 || !a) return null;
-  const k = lang + "|" + text;
-  if (bufCache.has(k)) return bufCache.get(k);
-  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-  const buf = await new Promise((res, rej) => a.decodeAudioData(bin.buffer, res, rej));
-  bufCache.set(k, buf);
-  return buf;
+// One reusable <audio> element: it is unlocked by the first tap, and on iPhone it
+// still plays when the side silent switch is on (Web Audio would be muted).
+const player = new Audio();
+player.setAttribute("playsinline", ""); player.preload = "auto";
+const SILENT = "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAACQAABCAARUVFRUVFRUVFRUVdXV1dXV1dXV1dXXR0dHR0dHR0dHR0i4uLi4uLi4uLi4uioqKioqKioqKiorq6urq6urq6urq60dHR0dHR0dHR0dHo6Ojo6Ojo6Ojo6P//////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQD8AAAAAAAAAQgDeb0IwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+let audioUnlocked = false;
+function unlockAudio(){
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+  ac();
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  try { player.src = SILENT; const pr = player.play(); pr && pr.catch(e => { if (e && e.name === "NotAllowedError") audioUnlocked = false; }); } catch(e){ audioUnlocked = false; }
+  if (hasSynth) try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch(e){}
 }
-function playBuffer(buf){
+document.addEventListener("click", unlockAudio, true);
+document.addEventListener("touchend", unlockAudio, true);
+function playClip(b64){
   return new Promise(res => {
-    const a = ac(), src = a.createBufferSource();
-    src.buffer = buf; src.connect(a.destination);
-    src.onended = () => { if (curSrc === src) curSrc = null; res(); };
-    curSrc = src; src.start();
+    let done = false;
+    const fin = () => { if (done) return; done = true; clearTimeout(guard); player.onended = player.onerror = null; res(); };
+    const guard = setTimeout(fin, 9000);
+    player.onended = fin; player.onerror = fin;
+    try {
+      player.src = "data:audio/mpeg;base64," + b64;
+      const pr = player.play(); pr && pr.catch(fin);
+    } catch(e){ fin(); }
   });
 }
 
@@ -461,10 +471,8 @@ async function say(parts){
   if (clipLoading[lang]) await Promise.race([clipLoading[lang], wait(1500)]);
   for (const p of parts) {
     if (tok !== speakTok) return;
-    let buf = null;
-    try { buf = await clipBuffer(lang, p); } catch(e){}
-    if (tok !== speakTok) return;
-    if (buf) { await playBuffer(buf); if (tok === speakTok) await wait(140); }
+    const b64 = CLIPS[lang] && CLIPS[lang][p];
+    if (b64) { await playClip(b64); if (tok === speakTok) await wait(140); }
     else await synthSay([p], tok);
   }
 }
@@ -559,7 +567,7 @@ async function keepAwake(){ try { wakeLock = await navigator.wakeLock?.request("
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && current !== "start") keepAwake(); else stopAll(); });
 
 $("#playBtn").onclick = () => {
-  ac(); sfx.yay();
+  unlockAudio(); sfx.yay();
   try { const p = document.documentElement.requestFullscreen?.(); p && p.catch(() => {}); } catch(e){}
   keepAwake();
   sessionStart = Date.now();
