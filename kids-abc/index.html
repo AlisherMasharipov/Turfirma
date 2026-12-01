@@ -57,13 +57,15 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .stars{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:8px 16px;font-size:22px;box-shadow:0 5px 0 rgba(43,42,76,.1);font-variant-numeric:tabular-nums}
 
 /* Home */
-.tiles{flex:1;width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:center;min-height:0}
-.tile{border-radius:36px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;min-height:150px;
+#home{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tiles{flex:none;width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:14px;align-content:start;padding-bottom:12px}
+.ono{font-size:clamp(26px,6vmin,46px);font-weight:900;color:var(--coral);letter-spacing:.04em;text-transform:uppercase}
+.tile{border-radius:32px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;min-height:130px;text-align:center;
   box-shadow:0 10px 0 rgba(0,0,0,.14);position:relative;overflow:hidden}
 .tile:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.14)}
-.tile .ico{font-size:clamp(56px,12vmin,104px);line-height:1}
-.tile .nm{font-size:clamp(24px,4.5vmin,36px)}
-.tile .mt{position:absolute;top:12px;right:16px;font-size:15px;background:rgba(255,255,255,.28);border-radius:999px;padding:3px 10px}
+.tile .ico{font-size:clamp(44px,10vmin,90px);line-height:1;margin-top:14px}
+.tile .nm{font-size:clamp(18px,4vmin,28px);line-height:1.15}
+.tile .mt{position:absolute;top:8px;right:10px;font-size:13px;background:rgba(255,255,255,.28);border-radius:999px;padding:3px 10px}
 .t-letters{background:var(--grape)}.t-fruits{background:var(--leaf)}.t-numbers{background:var(--ocean)}.t-verbs{background:var(--coral)}
 /* Action scenes: the picture moves the way the verb says */
 .scene{font-size:clamp(110px,30vmin,260px);line-height:1;display:inline-block;position:relative;white-space:nowrap}
@@ -284,12 +286,92 @@ const TJ_LETTERS = [
  ["Ч","ч","че","чашм","👁️"],["Ҷ","ҷ","ҷе","ҷӯҷа","🐥"],["Ш","ш","ше","шер","🦁"],["Ъ","ъ","аломати ҷудоӣ","шамъ","🕯️"],
  ["Э","э","э","экран","📺"],["Ю","ю","ю","юнучқа","🌿"],["Я","я","я","яхмос","🍦"]
 ];
-const FRUITS = [ // id, emoji, ru, tj
- ["apple","🍎","яблоко","себ"],["banana","🍌","банан","банан"],["pear","🍐","груша","нок"],["grapes","🍇","виноград","ангур"],
- ["watermelon","🍉","арбуз","тарбуз"],["strawberry","🍓","клубника","қулфинай"],["orange","🍊","апельсин","афлесун"],
- ["lemon","🍋","лимон","лимӯ"],["cherry","🍒","вишня","олуболу"],["peach","🍑","персик","шафтолу"],["melon","🍈","дыня","харбуза"],
- ["pineapple","🍍","ананас","ананас"],["kiwi","🥝","киви","киви"],["mango","🥭","манго","манго"]
-];
+// Темы-существительные: [id, картинка, по-русски, по-таджикски, звук (рус), звук (тоҷ)]
+const NOUNS = {
+ fruits:[
+  ["apple","🍎","яблоко","себ"],["banana","🍌","банан","банан"],["pear","🍐","груша","нок"],["grapes","🍇","виноград","ангур"],
+  ["watermelon","🍉","арбуз","тарбуз"],["strawberry","🍓","клубника","қулфинай"],["orange","🍊","апельсин","афлесун"],
+  ["lemon","🍋","лимон","лимӯ"],["cherry","🍒","вишня","олуболу"],["peach","🍑","персик","шафтолу"],["melon","🍈","дыня","харбуза"],
+  ["pineapple","🍍","ананас","ананас"],["kiwi","🥝","киви","киви"],["mango","🥭","манго","манго"],
+  ["coconut","🥥","кокос","норгил"],["avocado","🥑","авокадо","авокадо"],["blueberry","🫐","черника","черника"]],
+ veg:[
+  ["carrot","🥕","морковка","сабзӣ"],["tomato","🍅","помидор","помидор"],["cucumber","🥒","огурец","бодиринг"],
+  ["potato","🥔","картошка","картошка"],["onion","🧅","лук","пиёз"],["garlic","🧄","чеснок","сир"],["corn","🌽","кукуруза","ҷуворимакка"],
+  ["pepper","🫑","перец","қаламфур"],["eggplant","🍆","баклажан","бодинҷон"],["broccoli","🥦","брокколи","брокколи"],
+  ["cabbage","🥬","капуста","карам"],["mushroom","🍄","гриб","занбӯруғ"],["peanut","🥜","орешки","чормағз"]],
+ farm:[
+  ["cat","🐱","кошка","гурба","мяу","мияу"],["dog","🐶","собака","саг","гав-гав","ҳав-ҳав"],["cow","🐄","корова","гов","му-у","мӯ-ӯ"],
+  ["horse","🐴","лошадка","асп","иго-го","иго-го"],["pig","🐷","свинка","хук","хрю-хрю","хрю-хрю"],["sheep","🐑","овечка","гӯсфанд","бе-е","баъ-баъ"],
+  ["goat","🐐","козочка","буз","ме-е","маъ-маъ"],["hen","🐔","курочка","мурғ","ко-ко-ко","қуд-қуд"],["rooster","🐓","петушок","хурӯс","ку-ка-ре-ку","қу-қу-қу"],
+  ["chick","🐥","цыплёнок","чӯҷа","пи-пи","чий-чий"],["duck","🦆","утка","мурғобӣ","кря-кря","ғоқ-ғоқ"],["rabbit","🐰","зайчик","харгӯш"],
+  ["mouse","🐭","мышка","муш","пи-пи","чий-чий"],["turkey","🦃","индюк","мурғи марҷон"],["camel","🐫","верблюд","уштур"]],
+ wild:[
+  ["bear","🐻","медведь","хирс","р-р-р","ғ-ғ-ғ"],["wolf","🐺","волк","гург","у-у-у","уӯ-ӯ"],["fox","🦊","лиса","рӯбоҳ"],
+  ["hedgehog","🦔","ёжик","хорпушт","фыр-фыр","пих-пих"],["squirrel","🐿️","белка","санҷоб"],["deer","🦌","олень","гавазн"],
+  ["lion","🦁","лев","шер","р-р-р","ғурр"],["tiger","🐯","тигр","паланг","р-р-р","ғурр"],["elephant","🐘","слон","фил","ту-у","ту-у"],
+  ["giraffe","🦒","жираф","заррофа"],["zebra","🦓","зебра","гӯрасп"],["monkey","🐵","обезьянка","маймун","у-а-а","у-а-а"],
+  ["hippo","🦛","бегемот","бегемот"],["crocodile","🐊","крокодил","тимсоҳ"],["panda","🐼","панда","панда"],["koala","🐨","коала","коала"],
+  ["kangaroo","🦘","кенгуру","кенгуру"],["raccoon","🦝","енот","енот"],["snake","🐍","змея","мор","ш-ш-ш","ш-ш-ш"],
+  ["turtle","🐢","черепаха","сангпушт"],["frog","🐸","лягушка","қурбоққа","ква-ква","қур-қур"],["penguin","🐧","пингвин","пингвин"],
+  ["rhino","🦏","носорог","каркадан"],["gorilla","🦍","горилла","горилла"]],
+ birds:[
+  ["bird","🐦","птичка","парранда","чик-чирик","чик-чик"],["owl","🦉","сова","бум","у-ху","ку-ку"],["parrot","🦜","попугай","тӯтӣ"],
+  ["eagle","🦅","орёл","уқоб"],["swan","🦢","лебедь","қу"],["flamingo","🦩","фламинго","фламинго"],["peacock","🦚","павлин","товус"],
+  ["pigeon","🕊️","голубь","кабӯтар","гуль-гуль","ғу-ғу"],["butterfly","🦋","бабочка","шапалак"],["bee","🐝","пчела","занбӯр","ж-ж-ж","виз-виз"],
+  ["ladybug","🐞","божья коровка","кафшдӯзак"],["ant","🐜","муравей","мӯрча"],["snail","🐌","улитка","ҳалазун"],["spider","🕷️","паук","тортанак"],
+  ["fish","🐟","рыбка","моҳӣ","буль-буль","ғулп-ғулп"],["whale","🐳","кит","наҳанг"],["dolphin","🐬","дельфин","дельфин"],
+  ["octopus","🐙","осьминог","ҳаштпо"],["crab","🦀","краб","харчанг"],["shark","🦈","акула","акула"]],
+ transport:[
+  ["car","🚗","машина","мошин","би-би","бип-бип"],["bus","🚌","автобус","автобус","би-би","бип-бип"],["truck","🚚","грузовик","мошини боркаш","др-р-р","др-р-р"],
+  ["train","🚂","поезд","қатора","ту-ту","ту-ту"],["airplane","✈️","самолёт","ҳавопаймо","у-у-у","вуу"],["helicopter","🚁","вертолёт","чархбол","тр-р-р","тр-р-р"],
+  ["ship","🚢","корабль","киштӣ","ту-у","ту-у"],["boat","⛵","лодка","қаиқ"],["bicycle","🚲","велосипед","велосипед","дзынь","дзинг"],
+  ["motorcycle","🏍️","мотоцикл","мотосикл","др-р-р","др-р-р"],["tractor","🚜","трактор","трактор","тр-тр","тр-тр"],
+  ["firetruck","🚒","пожарная машина","мошини оташнишонӣ","уи-уи","виу-виу"],["ambulance","🚑","скорая помощь","ёрии таъҷилӣ","уи-уи","виу-виу"],
+  ["police","🚓","полиция","мошини милиса","уи-уи","виу-виу"],["rocket","🚀","ракета","мушак"],["scooter","🛴","самокат","самокат"],
+  ["tram","🚋","трамвай","трамвай"],["taxi","🚕","такси","такси","би-би","бип-бип"],["crane","🏗️","подъёмный кран","кран"]],
+ food:[
+  ["bread","🍞","хлеб","нон"],["milk","🥛","молоко","шир"],["water","💧","вода","об"],["juice","🧃","сок","шарбат"],["tea","🍵","чай","чой"],
+  ["egg","🥚","яйцо","тухм"],["cheese","🧀","сыр","панир"],["porridge","🥣","каша","шӯла"],["soup","🍲","суп","шӯрбо"],["rice","🍚","рис","биринҷ"],
+  ["pasta","🍝","макароны","макарон"],["dumplings","🥟","пельмени","тушбера"],["pancakes","🥞","блины","блин"],["kebab","🍢","шашлык","кабоб"],
+  ["cookie","🍪","печенье","кулча"],["cake","🎂","торт","торт"],["candy","🍬","конфета","конфет"],["lollipop","🍭","леденец","конфети чӯбдор"],
+  ["icecream","🍦","мороженое","яхмос"],["honey","🍯","мёд","асал"],["chocolate","🍫","шоколад","шоколад"],["pizza","🍕","пицца","питса"],
+  ["sandwich","🥪","бутерброд","бутерброд"],["popcorn","🍿","попкорн","попкорн"],["salt","🧂","соль","намак"]],
+ toys:[
+  ["ball","⚽","мяч","тӯб"],["teddy","🧸","мишка","хирсча"],["doll","🪆","матрёшка","матрёшка"],["balloon","🎈","шарик","пуфак"],
+  ["drum","🥁","барабан","нақора","бум-бум","бум-бум"],["kite","🪁","воздушный змей","бодбодак"],["robot","🤖","робот","робот"],
+  ["puzzle","🧩","пазл","пазл"],["racecar","🏎️","машинка","мошинча","ж-ж-ж","в-в-в"],["guitar","🎸","гитара","гитара"],
+  ["trumpet","🎺","труба","карнай","ту-ту","ту-ту"],["piano","🎹","пианино","пианино"],["dice","🎲","кубик","кубик"],
+  ["crayon","🖍️","карандаш","қалам"],["paints","🎨","краски","рангҳо"],["gift","🎁","подарок","тӯҳфа"]],
+ clothes:[
+  ["cap","🧢","кепка","кулоҳ"],["tshirt","👕","футболка","футболка"],["pants","👖","штаны","шим"],["dress","👗","платье","курта"],
+  ["shorts","🩳","шорты","шорт"],["socks","🧦","носки","ҷӯроб"],["shoes","👟","кроссовки","пойафзол"],["boots","👢","сапоги","мӯза"],
+  ["gloves","🧤","перчатки","дастпӯшак"],["scarf","🧣","шарф","шарф"],["coat","🧥","куртка","куртка"],["glasses","👓","очки","айнак"],
+  ["umbrella","☂️","зонтик","чатр"],["crown","👑","корона","тоҷ"],["backpack","🎒","рюкзак","ҷузвдон"]],
+ home:[
+  ["house","🏠","дом","хона"],["cup","☕","чашка","пиёла"],["spoon","🥄","ложка","қошуқ"],["plate","🍽️","тарелка","табақ"],["teapot","🫖","чайник","чойник"],
+  ["bed","🛏️","кровать","кат"],["chair","🪑","стул","курсӣ"],["door","🚪","дверь","дар","тук-тук","тақ-тақ"],["window","🪟","окно","тиреза"],
+  ["clock","⏰","часы","соат","тик-так","тик-так"],["phone","📱","телефон","телефон","дзынь","дзинг"],["book","📖","книга","китоб"],
+  ["bath","🛁","ванна","ванна"],["soap","🧼","мыло","собун"],["key","🔑","ключ","калид"],["lamp","💡","лампочка","чароғ"],
+  ["tv","📺","телевизор","телевизор"],["scissors","✂️","ножницы","қайчӣ"],["broom","🧹","веник","ҷорӯб"],["basket","🧺","корзинка","сабад"],
+  ["candle","🕯️","свеча","шамъ"]],
+ body:[
+  ["eyes","👀","глазки","чашм"],["ear","👂","ушко","гӯш"],["nose","👃","носик","бинӣ","апчхи","апчхи"],["mouth","👄","ротик","даҳон"],
+  ["hand","✋","ручка","даст"],["foot","🦶","ножка","пой","топ-топ","топ-топ"],["tooth","🦷","зубик","дандон"],["tongue","👅","язык","забон"],
+  ["muscle","💪","сила","қувват"]],
+ nature:[
+  ["sun","☀️","солнце","офтоб"],["moon","🌙","луна","моҳ"],["star","⭐","звезда","ситора"],["cloud","☁️","облако","абр"],
+  ["rain","🌧️","дождь","борон","кап-кап","чак-чак"],["snow","❄️","снег","барф"],["rainbow","🌈","радуга","рангинкамон"],
+  ["tree","🌳","дерево","дарахт"],["flower","🌸","цветок","гул"],["tulip","🌷","тюльпан","лола"],["sunflower","🌻","подсолнух","офтобпараст"],
+  ["rose","🌹","роза","гули садбарг"],["leaf","🍁","листик","барг"],["cactus","🌵","кактус","кактус"],["mountain","⛰️","гора","кӯҳ"],
+  ["fire","🔥","огонь","оташ"],["lightning","⚡","молния","барқ"],["wave","🌊","волна","мавҷ","ш-ш-ш","ш-ш-ш"],["snowman","⛄","снеговик","одамчаи барфӣ"]],
+ colors:[
+  ["red","🔴","красный","сурх"],["blue","🔵","синий","кабуд"],["yellow","🟡","жёлтый","зард"],["green","🟢","зелёный","сабз"],
+  ["orange_c","🟠","оранжевый","норанҷӣ"],["purple","🟣","фиолетовый","бунафш"],["brown","🟤","коричневый","қаҳваранг"],
+  ["black","⚫","чёрный","сиёҳ"],["white","⚪","белый","сафед"]],
+};
+const TOPICS = ["letters","numbers","verbs","fruits","farm","wild","birds","veg","food","transport","toys","clothes","home","body","nature","colors"];
+const NOUN_ICONS = {fruits:"🍎🍌", veg:"🥕🍅", farm:"🐄🐔", wild:"🦁🐻", birds:"🦋🐟", transport:"🚗🚂", food:"🍞🥛", toys:"🧸⚽", clothes:"👕👟", home:"🏠🛏️", body:"👀✋", nature:"☀️🌳", colors:"🔴🔵"};
+const TILE_COLORS = ["#7d68e8","#2f95e6","#ff6b57","#3fbf6a","#f0508a","#ff9f1c","#14a3a3","#8a6cf0","#e0533d","#2e8bd8","#4caf50","#c44bd6","#f08a24","#3a7bd5","#16a085","#e74c3c","#9b59b6"];
 const NUM_RU = ["один","два","три","четыре","пять","шесть","семь","восемь","девять","десять"];
 // Действия: id, картинка, кто (рус), что делает (рус), кто (тоҷ), что делает (тоҷ), анимация
 const VERBS = [
@@ -310,20 +392,42 @@ const VERBS = [
  ["sing","👧🎤","Девочка","поёт","Духтарак","суруд мехонад","dance"],
  ["cook","👩‍🍳","Мама","готовит","Модар","хӯрок мепазад","wiggle"],
  ["bike","🚴‍♂️","Папа","едет","Падар","велосипед меронад","run"],
- ["bath","🛁","Малыш","купается","Кӯдак","оббозӣ мекунад","shake"]
+ ["bath","🛁","Малыш","купается","Кӯдак","оббозӣ мекунад","shake"],
+ ["dogeat","🐶🍖","Собака","ест","Саг","мехӯрад","chomp"],
+ ["catdrink","🐱🥛","Кошка","пьёт","Гурба","менӯшад","chomp"],
+ ["catsleep","🐱","Кошка","спит","Гурба","мехобад","sleep"],
+ ["boysleep","👦","Мальчик","спит","Писарак","мехобад","sleep"],
+ ["dadsleep","👨","Папа","спит","Падар","мехобад","sleep"],
+ ["girlrun","🏃‍♀️","Девочка","бежит","Духтарак","медавад","run"],
+ ["girljump","👧","Девочка","прыгает","Духтарак","меҷаҳад","jump"],
+ ["horserun","🐎","Лошадка","скачет","Асп","медавад","run"],
+ ["carride","🚗","Машина","едет","Мошин","меравад","run"],
+ ["planefly","✈️","Самолёт","летит","Ҳавопаймо","парвоз мекунад","fly"],
+ ["beefly","🐝","Пчела","летит","Занбӯр","парвоз мекунад","fly"],
+ ["fishswim","🐟","Рыбка","плавает","Моҳӣ","шино мекунад","swim"],
+ ["duckswim","🦆","Утка","плавает","Мурғобӣ","шино мекунад","swim"],
+ ["momhug","🤗","Мама","обнимает","Модар","ба оғӯш мегирад","wiggle"],
+ ["kidsclap","👏","Малыш","хлопает","Кӯдак","каф мезанад","shake"],
+ ["babywave","👋","Малыш","машет","Кӯдак","даст меафшонад","wiggle"],
+ ["catplay","🐱🧶","Кошка","играет","Гурба","бозӣ мекунад","wiggle"],
+ ["babyeat","👶🥣","Малыш","ест","Кӯдак","мехӯрад","chomp"],
+ ["rainfall","🌧️","Дождь","идёт","Борон","меборад","shake"],
+ ["snowfall","❄️","Снег","идёт","Барф","меборад","fly"],
+ ["sunshine","☀️","Солнце","светит","Офтоб","медурахшад","wiggle"],
+ ["roostersing","🐓","Петушок","поёт","Хурӯс","мехонад","dance"]
 ];
 const NUM_TJ = ["як","ду","се","чор","панҷ","шаш","ҳафт","ҳашт","нӯҳ","даҳ"];
 const NUM_OBJ = ["🍎","🍌","🍓","🍊","🐥","🎈","⭐","🐟","🌸","🦋"];
 const STICKERS = ["🦄","🐼","🦋","🌈","🚀","🐳","🦁","🐸","🌟","🍭","🎀","🐞","🐬","🦊","🐧","🌻","🧸","🚂","🐙","🍩"];
 
 const TXT = {
- ru:{ name:"Рус", letters:"Буквы", fruits:"Фрукты", numbers:"Цифры", verbs:"Действия", who:v=>`Кто ${v}?`, learn:"Смотреть", find:"Найди", sub:"Буквы, фрукты, цифры и действия для малышей",
+ ru:{ name:"Рус", letters:"Буквы", fruits:"Фрукты", numbers:"Цифры", verbs:"Действия", farm:"Домашние животные", wild:"Дикие животные", birds:"Птицы, жуки, рыбки", veg:"Овощи", food:"Еда", transport:"Транспорт", toys:"Игрушки", clothes:"Одежда", home:"Дом и вещи", body:"Тело", nature:"Природа", colors:"Цвета", who:v=>`Кто ${v}?`, learn:"Смотреть", find:"Найди", sub:"Буквы, цифры, животные, фрукты, транспорт и первые фразы",
    repeatBubble:"👄 Повтори!", repeat:w=>`Скажи: ${w}!`,
    where:w=>`Где ${w}?`, whereLetter:n=>`Где буква ${n}?`, whereNum:n=>`Где ${n}?`,
    wrong:w=>`Это ${w}.`, praise:["Молодец!","Умница!","Правильно!","Ура!","Отлично!","Здорово!"],
    sticker:"Наклейка!", stickerSay:"Ура! Наклейка!", rest:"Пора отдохнуть!", restS:"Ты сегодня молодец. Поиграем потом!", restSay:"Ты молодец! Пора отдохнуть.",
    hello:"Привет! Давай играть!", noStickers:"Здесь будут наклейки за правильные ответы" },
- tj:{ name:"Тоҷ", letters:"Ҳарфҳо", fruits:"Меваҳо", numbers:"Рақамҳо", verbs:"Амалҳо", who:v=>`Кӣ ${v}?`, learn:"Тамошо", find:"Ёб", sub:"Ҳарфҳо, меваҳо, рақамҳо ва амалҳо барои кӯдакон",
+ tj:{ name:"Тоҷ", letters:"Ҳарфҳо", fruits:"Меваҳо", numbers:"Рақамҳо", verbs:"Амалҳо", farm:"Ҳайвоноти хонагӣ", wild:"Ҳайвоноти ваҳшӣ", birds:"Паррандаҳо ва ҳашарот", veg:"Сабзавот", food:"Хӯрок", transport:"Нақлиёт", toys:"Бозичаҳо", clothes:"Либос", home:"Хона ва ашё", body:"Бадан", nature:"Табиат", colors:"Рангҳо", who:v=>`Кӣ ${v}?`, learn:"Тамошо", find:"Ёб", sub:"Ҳарфҳо, рақамҳо, ҳайвонот, меваҳо, нақлиёт ва ибораҳои аввал",
    repeatBubble:"👄 Такрор кун!", repeat:w=>`Бигӯ: ${w}!`,
    where:w=>`${w} куҷост?`, whereLetter:n=>`Ҳарфи ${n} куҷост?`, whereNum:n=>`${n} куҷост?`,
    wrong:w=>`Ин ${w}.`, praise:["Офарин!","Баракалло!","Дуруст!","Хеле хуб!","Аъло!"],
@@ -335,7 +439,7 @@ const T = () => TXT[S.settings.lang];
 function items(topic, lang = S.settings.lang){
   if (topic === "letters") return (lang === "tj" ? TJ_LETTERS : RU_LETTERS).map(([U,l,name,word,emoji]) => ({id:U, U, l, name, word, emoji}));
   if (topic === "verbs") return VERBS.map(([id,emoji,rs,rv,ts,tv,anim]) => { const subj = lang === "tj" ? ts : rs, verb = lang === "tj" ? tv : rv; return {id, emoji, anim: anim + (emoji.includes("\u200d") || [...emoji.replace(/\ufe0f/g,"")].length < 2 ? "" : " duo"), subj, verb, word: subj + " " + verb}; });
-  if (topic === "fruits") return FRUITS.map(([id,emoji,ru,tj]) => ({id, emoji, word: lang === "tj" ? tj : ru}));
+  if (NOUNS[topic]) return NOUNS[topic].map(([id,emoji,ru,tj,oru,otj]) => ({id, emoji, word: lang === "tj" ? tj : ru, ono: lang === "tj" ? (otj || oru || "") : (oru || "")}));
   const w = lang === "tj" ? NUM_TJ : NUM_RU;
   return w.map((word,i) => ({id:String(i+1), n:i+1, word, emoji:NUM_OBJ[i]}));
 }
@@ -416,24 +520,29 @@ function stopAll(){
    the game says, voiced by a neural voice with hand-checked stress. Browser speech is
    only the fallback when a clip is missing. */
 const CLIPS = {}, clipLoading = {}, bufCache = new Map();
-function clipFile(lang){ return `audio-${lang}.js`; }
-function loadClips(lang){
-  if (CLIPS[lang] || clipLoading[lang]) return clipLoading[lang];
-  clipLoading[lang] = (async () => {
+// Recordings are split by topic: audio-<lang>-core.js (greetings, praise) and audio-<lang>-<topic>.js,
+// so a phone downloads only what the open topic needs.
+function clipFile(lang, part){ return `audio-${lang}-${part}.js`; }
+function loadClips(lang, part = "core"){
+  const key = lang + "/" + part;
+  if (clipLoading[key]) return clipLoading[key];
+  clipLoading[key] = (async () => {
+    let data = null;
     try {
       if (location.protocol === "file:") throw 0;
-      const r = await fetch(clipFile(lang));
+      const r = await fetch(clipFile(lang, part));
       if (!r.ok) throw 0;
       const txt = await r.text();
-      CLIPS[lang] = JSON.parse(txt.slice(txt.indexOf('{"'), txt.lastIndexOf("}") + 1));
+      data = JSON.parse(txt.slice(txt.indexOf('={') + 1, txt.lastIndexOf("}") + 1));
     } catch(e) {
       // file:// pages cannot fetch — load the same file as a script instead
-      await new Promise(res => { const sc = document.createElement("script"); sc.src = clipFile(lang); sc.onload = sc.onerror = res; document.head.appendChild(sc); });
-      if (window.__AUDIO && window.__AUDIO[lang]) CLIPS[lang] = window.__AUDIO[lang];
+      await new Promise(res => { const sc = document.createElement("script"); sc.src = clipFile(lang, part); sc.onload = sc.onerror = res; document.head.appendChild(sc); });
+      data = window.__AUDIO && window.__AUDIO[lang + "-" + part];
     }
-    if (!CLIPS[lang]) delete clipLoading[lang];
+    if (data) CLIPS[lang] = Object.assign(CLIPS[lang] || {}, data);
+    else delete clipLoading[key];
   })();
-  return clipLoading[lang];
+  return clipLoading[key];
 }
 // One reusable <audio> element: it is unlocked by the first tap, and on iPhone it
 // still plays when the side silent switch is on (Web Audio would be muted).
@@ -468,7 +577,8 @@ async function say(parts){
   if (typeof parts === "string") parts = [parts];
   stopAll();
   const tok = speakTok, lang = S.settings.lang;
-  if (clipLoading[lang]) await Promise.race([clipLoading[lang], wait(1500)]);
+  const pending = [clipLoading[lang + "/core"], clipLoading[lang + "/" + topic]].filter(Boolean);
+  if (pending.length) await Promise.race([Promise.all(pending), wait(1500)]);
   for (const p of parts) {
     if (tok !== speakTok) return;
     const b64 = CLIPS[lang] && CLIPS[lang][p];
@@ -522,14 +632,15 @@ async function startRec(){
 }
 
 // Every phrase the game can say, per language (used to build the voice files)
-window.__allPhrases = lang => {
+window.__allPhrases = (lang, part) => {
   const keep = S.settings.lang, keepTopic = topic; S.settings.lang = lang;
-  const t = T(), out = new Set([t.hello, t.stickerSay, t.restSay, ...t.praise]);
-  for (const tp of ["letters","fruits","numbers","verbs"]) {
+  const t = T(), out = new Set(!part || part === "core" ? [t.hello, t.stickerSay, t.restSay, ...t.praise] : []);
+  for (const tp of (part === "core" ? [] : part ? [part] : TOPICS)) {
     topic = tp;
     for (const it of items(tp, lang)) {
       out.add(it.word + "!"); out.add(question(it));
       if (tp === "letters") out.add(it.name + ".");
+      if (it.ono) out.add(it.ono + "!");
       if (tp === "numbers") out.add(it.word);
       else out.add(t.repeat(it.verb || it.word));
       out.add(tp === "verbs" ? it.word + "." : t.wrong(it.word));
@@ -582,11 +693,11 @@ function goHome(){
   stopAll();
   $("#starCount").textContent = S.stars;
   const t = T();
-  const tiles = [["letters", S.settings.lang === "tj" ? "🐄🌸" : "🦒🍌", t.letters],["fruits","🍎🍌",t.fruits],["numbers","123",t.numbers],["verbs","👦⚽",t.verbs]];
+  const tiles = TOPICS.map(k => [k, k === "letters" ? (S.settings.lang === "tj" ? "🐄🌸" : "🦒🍌") : k === "numbers" ? "123" : k === "verbs" ? "👦⚽" : NOUN_ICONS[k], t[k]]);
   const box = $("#tiles"); box.innerHTML = "";
   tiles.forEach(([k,ico,nm]) => {
     const b = document.createElement("button");
-    b.className = "tile t-" + k;
+    b.className = "tile t-" + k; b.style.background = TILE_COLORS[TOPICS.indexOf(k) % TILE_COLORS.length];
     const total = items(k).length;
     b.innerHTML = `<span class="mt">⭐ ${mastered(k)}/${total}</span><span class="ico">${ico}</span><span class="nm"></span>`;
     b.querySelector(".nm").textContent = nm;
@@ -602,7 +713,7 @@ function goHome(){
 /* ---------------- Topic: learn ---------------- */
 let topic = "letters", mode = "learn", idx = 0, bubbleTimer = 0, recSession = null, busy = false;
 function openTopic(k){
-  topic = k; idx = 0;
+  topic = k; idx = 0; loadClips(S.settings.lang, k);
   const t = T();
   $("#tabLearnT").textContent = t.learn; $("#tabFindT").textContent = t.find;
   $("#bubble").textContent = t.repeatBubble;
@@ -636,8 +747,8 @@ function renderCard(autoSay){
     card.innerHTML = `${mark}<div class="lbadge">${it.U}<span class="low">${it.l}</span></div><div class="fruitpic">${it.emoji}</div><div class="word">${hl(it.word, it.l)}</div>`;
   } else if (topic === "verbs") {
     card.innerHTML = `${mark}<div class="scene a-${it.anim}">${it.emoji}</div><div class="word">${it.subj} <b>${it.verb}</b></div>`;
-  } else if (topic === "fruits") {
-    card.innerHTML = `${mark}<div class="fruitpic">${it.emoji}</div><div class="word">${it.word}</div>`;
+  } else if (NOUNS[topic]) {
+    card.innerHTML = `${mark}<div class="fruitpic">${it.emoji}</div><div class="word">${it.word}</div>${it.ono ? `<div class="ono">${it.ono}</div>` : ""}`;
   } else {
     let objs = "";
     for (let i = 0; i < it.n; i++) objs += `<button class="obj" data-i="${i}" aria-label="посчитать">${it.emoji}<span class="n"></span></button>`;
@@ -682,7 +793,7 @@ async function speakItem(withBounce = true){
   if (S.settings.repeat) { await wait(250); if (speakTok === myTok) await say(t.repeat(it.verb || it.word)); }
   async function sayDefault(){
     if (topic === "letters") return say([it.word + "!", it.name + "."]);
-    if (topic === "fruits") return say(it.word + "!");
+    if (NOUNS[topic]) return say(it.ono ? [it.word + "!", it.ono + "!"] : it.word + "!");
     return say(it.word + "!");
   }
 }
@@ -802,7 +913,7 @@ async function answer(it, el){
   const rec = p.items[F.target.id] || (p.items[F.target.id] = {box:0});
   if (it.id === F.target.id) {
     busy = true;
-    el.classList.add("yes"); sfx.yay(); confetti(topic === "fruits" ? it.emoji : "⭐");
+    el.classList.add("yes"); sfx.yay(); confetti(NOUNS[topic] ? it.emoji : "⭐");
     if (F.tries === 0) { rec.box = Math.min(5, (rec.box||0) + 1); rec.ok = (rec.ok||0) + 1; F.streak++; F.miss = 0; }
     if (F.streak >= 3 && F.n < 4) { F.n++; F.streak = 0; }
     S.stars++; $("#starCount2").textContent = S.stars;
@@ -877,7 +988,7 @@ function openParent(){
   const recorded = !!CLIPS[s.lang];
   const voiceName = recorded ? (s.lang === "tj" ? "записанный таджикский голос (нейросеть MMS)" : "записанный голос (нейросеть, ударения расставлены вручную)") : v ? `${v.name} (${v.lang})` : (hasSynth ? "голос по умолчанию" : "нет голоса в этом браузере");
   const tjVoice = voices.some(x => /^tg/i.test(x.lang));
-  const progRows = ["letters","fruits","numbers","verbs"].map(k => {
+  const progRows = TOPICS.map(k => {
     const total = items(k).length, m = mastered(k), p = prog(k);
     return `<div class="row"><label>${TXT[s.lang][k]}</label><div class="pbar"><i style="width:${Math.round(m/total*100)}%"></i></div><span>${m}/${total} выучено · в игре ${Math.min(p.intro||4,total)}</span></div>`;
   }).join("");
